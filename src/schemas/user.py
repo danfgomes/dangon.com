@@ -5,7 +5,6 @@ class UserBase(BaseModel):
     username: str = Field(min_length=1, max_length=255)
 
 
-
 class UserCreate(UserBase):
     password: str = Field(min_length=8, max_length=255)
     email: EmailStr = Field(min_length=1, max_length=150)
@@ -18,7 +17,6 @@ class UserPublic(UserBase):
     username: str
     image_file: str | None
     image_path: str
-
 
 
 class UserPrivate(UserPublic):
