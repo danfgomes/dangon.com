@@ -1,5 +1,5 @@
 import { getToken } from '/static/js/auth.js';
-import { getErrorMessage, hideModal } from '/static/js/utils.js';
+import { getErrorMessage } from '/static/js/utils.js';
 import { showFeedbackModal } from '/static/js/main.js';
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -24,8 +24,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 body: formData
             });
 
-            hideModal('createPostModal');
-
             if (response.ok) {
                 createPostForm.reset();
                 showFeedbackModal('successModal', 'successMessage', 'Publicação criada com sucesso!');
@@ -37,7 +35,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         } catch (error) {
             console.error("Erro fatal na requisição POST:", error);
-            hideModal('createPostModal');
             showFeedbackModal('errorModal', 'errorMessage', 'Falha na comunicação com o servidor.');
         } finally {
             if (publishBtn) {

@@ -115,7 +115,7 @@
 }
 
 .article-category {
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   font-weight: 800;
   color: #c2593f;
   margin-bottom: 2px;
@@ -131,6 +131,7 @@
 .article-meta {
   font-size: 0.75rem;
   color: #c2593f;
+  font-weight: 800;
 }
 
 /* PROJECTS SECTION */

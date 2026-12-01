@@ -8,7 +8,25 @@ export function showFeedbackModal(modalId, messageId, messageText) {
             messageElement.textContent = messageText;
         }
     }
-    showModal(modalId);
+
+    const openModalEl = document.querySelector('.modal.show');
+
+    if (openModalEl && openModalEl.id !== modalId) {
+        openModalEl.addEventListener('hidden.bs.modal', () => {
+            document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
+            document.body.classList.remove('modal-open');
+            document.body.style.overflow = '';
+            document.body.style.paddingRight = '';
+            showModal(modalId);
+        }, { once: true });
+
+        const currentInstance = bootstrap.Modal.getInstance(openModalEl);
+        if (currentInstance) {
+            currentInstance.hide();
+        }
+    } else {
+        showModal(modalId);
+    }
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
@@ -77,14 +95,12 @@ document.addEventListener("DOMContentLoaded", async () => {
                     loginForm.reset();
                     await updateUI();
                 } else {
-                    hideModal('loginModal');
                     const errorData = await response.json().catch(() => ({}));
                     const mensagem = errorData.detail ? getErrorMessage(errorData) : "Credenciais inválidas.";
                     showFeedbackModal('errorModal', 'errorMessage', mensagem);
                 }
             } catch (error) {
                 console.error("Erro na requisição de login:", error);
-                hideModal('loginModal');
                 showFeedbackModal('errorModal', 'errorMessage', 'Erro de comunicação com o servidor.');
             }
         });
