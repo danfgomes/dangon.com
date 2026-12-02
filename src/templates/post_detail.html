@@ -40,7 +40,7 @@
         {% if post.image_url %}
             <img src="{{ post.image_url }}" alt="{{ post.title }}" class="post-image">
         {% elif post.image_file %}
-            <img src="{{ url_for('static', path='/images/posts/' + post.image_file) }}" alt="{{ post.title }}" class="post-image">
+            <img src="{{ post.image_path }}" alt="{{ post.title }}" class="post-image">
         {% endif %}
     </figure>
     {% endif %}

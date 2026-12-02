@@ -28,8 +28,9 @@ class PostResponse(BaseModel):
     content: str
     date_posted: datetime
     author_id: int
-    author: UserPublic | None
     image_file: str | None = None
+    image_path: str | None = None
+    author: UserPublic | None
 
 
 class PaginatedPostsResponse(BaseModel):

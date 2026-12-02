@@ -9,6 +9,7 @@ dependencies = [
     "aiosqlite>=0.22.1",
     "alembic>=1.18.5",
     "asyncpg>=0.31.0",
+    "boto3>=1.44.16",
     "fastapi[standard]>=0.136.1",
     "httpie>=3.2.4",
     "httpx>=0.28.1",

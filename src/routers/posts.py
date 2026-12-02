@@ -14,8 +14,9 @@ from PIL import UnidentifiedImageError
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
+from starlette.concurrency import run_in_threadpool
 
-from image_utils import delete_post_image, process_post_image
+from image_utils import delete_post_image, process_post_image, upload_post_image
 from src.auth import get_admin_user
 from src.database import get_db
 from src.models import Post, User
@@ -47,7 +48,10 @@ async def create_post(
     if image and image.filename:
         try:
             image_bytes = await image.read()
-            image_filename = process_post_image(image_bytes)
+            processed_bytes, image_filename = await run_in_threadpool(
+                process_post_image, image_bytes
+            )
+            await upload_post_image(processed_bytes, image_filename)
         except UnidentifiedImageError:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
@@ -167,6 +171,9 @@ async def delete_post(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="You are not allowed to delete this post",
         )
+
+    if db_post.image_file:
+        await delete_post_image(db_post.image_file)
 
     await db.delete(db_post)
     await db.commit()

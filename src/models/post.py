@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 from sqlalchemy import DateTime, ForeignKey, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
+from src.config import settings
 from src.database import Base
 
 if TYPE_CHECKING:
@@ -37,3 +38,9 @@ class Post(Base):
     comments: Mapped[list["Comment"]] = relationship(
         back_populates="post", cascade="all, delete-orphan"
     )
+
+    @property
+    def image_path(self) -> str | None:
+        if self.image_file:
+            return f"https://{settings.s3_bucket_name}.s3.{settings.s3_region}.amazonaws.com/posts/{self.image_file}"
+        return None

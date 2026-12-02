@@ -71,11 +71,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     const btnRemover = document.getElementById('btn-remover-foto');
 
     if (avatarContainer && btnAlterar && inputFicheiro) {
-        if (user.image_file) {
-            avatarContainer.innerHTML = `<img src="/static/images/${user.image_file}" alt="Avatar" class="photo-avatar" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">`;
-            if (btnRemover) btnRemover.style.display = "inline-block";
-        } else {
-            avatarContainer.innerHTML = `<img src="/static/images/default.jpg" alt="Avatar Padrão" class="photo-avatar" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">`;
+        const avatarUrl = user.image_path || '/static/images/default.jpg';
+        avatarContainer.innerHTML = `<img src="${avatarUrl}" alt="Avatar" class="photo-avatar" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">`;
+        if (user.image_file && btnRemover) {
+            btnRemover.style.display = "inline-block";
         }
 
         btnAlterar.addEventListener('click', () => inputFicheiro.click());
