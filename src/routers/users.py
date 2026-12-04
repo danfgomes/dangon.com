@@ -58,28 +58,28 @@ router = APIRouter(
 templates = Jinja2Templates(directory="src/templates")
 
 
-@router.post("/create", response_model=UserPrivate, status_code=status.HTTP_200_OK)
-async def legacy_create_user(
-    user_in: UserCreate,
-    db: AsyncSession = Depends(get_db),
-):
-    result_user = await db.execute(
-        select(User).where(func.lower(User.username) == user_in.username.lower())
+@router.post("/create", response_model=UserPrivate, status_code=status.HTTP_201_CREATED)
+async def create_user(user_in: UserCreate, db: AsyncSession = Depends(get_db)):
+    query = select(User).where(
+        (func.lower(User.username) == user_in.username.lower())
+        | (func.lower(User.email) == user_in.email.lower())
     )
-    if result_user.scalars().first():
-        raise HTTPException(status_code=400, detail="Username already exists")
+    result = await db.execute(query)
+    existing_user = result.scalars().first()
 
-    result_email = await db.execute(
-        select(User).where(func.lower(User.email) == user_in.email.lower())
-    )
-    if result_email.scalars().first():
-        raise HTTPException(status_code=400, detail="Email already registered")
+    if existing_user:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Email or username already registered",
+        )
+
+    hashed_password = hash_password(user_in.password)
 
     db_user = User(
-        username=user_in.username,
-        email=user_in.email,
-        password=hash_password(user_in.password),
+        **user_in.model_dump(exclude={"password"}),
+        password=hashed_password,
     )
+
     db.add(db_user)
     await db.commit()
     await db.refresh(db_user)
@@ -108,34 +108,6 @@ async def login_user(
         path="/",
     )
     return RedirectResponse(url="/", status_code=302)
-
-
-@router.post("/create", response_model=UserPrivate, status_code=status.HTTP_201_CREATED)
-async def create_user(user_in: UserCreate, db: AsyncSession = Depends(get_db)):
-    query = select(User).where(
-        (func.lower(User.username) == user_in.username.lower())
-        | (func.lower(User.email) == user_in.email.lower())
-    )
-    result = await db.execute(query)
-    existing_user = result.scalars().first()
-
-    if existing_user:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Email or username already registered",
-        )
-
-    hashed_password = hash_password(user_in.password)
-
-    db_user = User(
-        **user_in.model_dump(exclude={"password"}),
-        password=hashed_password,
-    )
-
-    db.add(db_user)
-    await db.commit()
-    await db.refresh(db_user)
-    return db_user
 
 
 @router.post("/token", response_model=Token)
