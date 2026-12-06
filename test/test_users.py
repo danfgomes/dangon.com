@@ -343,14 +343,12 @@ async def test_delete_profile_picture(client: AsyncClient, mocked_aws):
     token = await login_user(client)
     headers = auth_header(token)
 
-    # Sem foto cadastrada -> 404
     not_found_response = await client.delete(
         f"/api/users/{user['id']}/picture",
         headers=headers,
     )
     assert not_found_response.status_code == 404
 
-    # Envia uma foto primeiro
     buf = BytesIO()
     Image.new("RGB", (100, 100), color="red").save(buf, format="PNG")
     buf.seek(0)

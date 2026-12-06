@@ -1,15 +1,18 @@
 import os
-from http import HTTPStatus
+from http.client import HTTPException
+from typing import Annotated
 
-from fastapi import FastAPI, Request
+from fastapi import Depends, FastAPI, Request
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncSession
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from src.routers import comments as comments_router
+from src.database import get_db
 from src.routers import pages as pages_router
 from src.routers import posts as posts_router
 from src.routers import users
@@ -26,8 +29,20 @@ templates = Jinja2Templates(directory=TEMPLATES_DIR)
 
 app.include_router(users.router)
 app.include_router(posts_router.router)
-app.include_router(comments_router.router)
+
 app.include_router(pages_router.router)
+
+
+@app.get("/health")
+async def health_check(db: Annotated[AsyncSession, Depends(get_db)]):
+    try:
+        await db.execute(text("SELECT 1"))
+    except Exception as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SEVICE_UNAVAILABLE,
+            detail="Database unavailable",
+        ) from exc
+    return {"status": "healthy"}
 
 
 @app.get("/site.webmanifest", include_in_schema=False)
@@ -87,9 +102,3 @@ async def generic_exception_handler(request: Request, exc: Exception):
         500,
         "Aconteceu um erro inesperado. Tente novamente em instantes.",
     )
-
-
-@app.get("/", status_code=HTTPStatus.OK, include_in_schema=False)
-@app.get("/home", status_code=HTTPStatus.OK)
-def home(request: Request):
-    return templates.TemplateResponse(request=request, name="layout.html")

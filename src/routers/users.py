@@ -100,14 +100,15 @@ async def login_user(
     token = create_access_token(
         {"sub": str(user.id), "role": getattr(user, "role", "user")}
     )
-    response.set_cookie(
+    redirect = RedirectResponse(url="/", status_code=302)
+    redirect.set_cookie(
         key="access_token",
         value=token,
         httponly=True,
         samesite="lax",
         path="/",
     )
-    return RedirectResponse(url="/", status_code=302)
+    return redirect
 
 
 @router.post("/token", response_model=Token)

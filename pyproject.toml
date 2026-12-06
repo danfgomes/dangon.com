@@ -27,3 +27,12 @@ dependencies = [
     "testcontainers>=4.14.2",
     "unicorn>=2.1.4",
 ]
+
+[tool.ruff.lint.per-file-ignores]
+"alembic/versions/*.py" = ["F401"]
+
+[dependency-groups]
+dev = [
+    "moto[s3]>=5.2.6",
+    "pytest>=9.1.1",
+]
