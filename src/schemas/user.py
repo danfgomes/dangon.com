@@ -22,6 +22,7 @@ class UserPublic(UserBase):
 class UserPrivate(UserPublic):
     email: EmailStr
     role: str
+    is_verified: bool = False
 
 
 class UserUpdate(BaseModel):

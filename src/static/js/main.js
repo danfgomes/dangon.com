@@ -96,7 +96,10 @@ document.addEventListener("DOMContentLoaded", async () => {
                     await updateUI();
                 } else {
                     const errorData = await response.json().catch(() => ({}));
-                    const mensagem = errorData.detail ? getErrorMessage(errorData) : "Credenciais inválidas.";
+                    let mensagem = errorData.detail ? getErrorMessage(errorData) : "Credenciais inválidas.";
+                    if (response.status === 403) {
+                        mensagem = "Seu e-mail ainda não foi confirmado. Acesse /verify-email para digitar o código de 6 dígitos ou solicitar um novo envio.";
+                    }
                     showFeedbackModal('errorModal', 'errorMessage', mensagem);
                 }
             } catch (error) {

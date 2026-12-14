@@ -10,7 +10,7 @@ from fastapi import (
     UploadFile,
     status,
 )
-from PIL import UnidentifiedImageError
+from PIL import Image, UnidentifiedImageError
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
@@ -18,6 +18,7 @@ from starlette.concurrency import run_in_threadpool
 
 from image_utils import delete_post_image, process_post_image, upload_post_image
 from src.auth import get_admin_user
+from src.config import settings
 from src.database import get_db
 from src.models import Post, User
 from src.schemas.post import (
@@ -47,12 +48,18 @@ async def create_post(
     image_filename = None
     if image and image.filename:
         try:
-            image_bytes = await image.read()
+            image_bytes = await image.read(settings.max_upload_size_bytes + 1)
+            if len(image_bytes) > settings.max_upload_size_bytes:
+                max_size_mb = settings.max_upload_size_bytes // (1024 * 1024)
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail=f"File too large. Maximum size is {max_size_mb}MB",
+                )
             processed_bytes, image_filename = await run_in_threadpool(
                 process_post_image, image_bytes
             )
             await upload_post_image(processed_bytes, image_filename)
-        except UnidentifiedImageError:
+        except (UnidentifiedImageError, Image.DecompressionBombError):
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="Arquivo inválido. Envie uma imagem válida.",

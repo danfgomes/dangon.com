@@ -1,8 +1,7 @@
 import os
-from http.client import HTTPException
 from typing import Annotated
 
-from fastapi import Depends, FastAPI, Request
+from fastapi import Depends, FastAPI, HTTPException, Request, status
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
@@ -12,12 +11,19 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from src.config import settings
 from src.database import get_db
 from src.routers import pages as pages_router
 from src.routers import posts as posts_router
 from src.routers import users
 
-app = FastAPI()
+docs_enabled = not settings.is_production
+
+app = FastAPI(
+    docs_url="/docs" if docs_enabled else None,
+    redoc_url="/redoc" if docs_enabled else None,
+    openapi_url="/openapi.json" if docs_enabled else None,
+)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 STATIC_DIR = os.path.join(BASE_DIR, "static")
@@ -39,7 +45,7 @@ async def health_check(db: Annotated[AsyncSession, Depends(get_db)]):
         await db.execute(text("SELECT 1"))
     except Exception as exc:
         raise HTTPException(
-            status_code=status.HTTP_503_SEVICE_UNAVAILABLE,
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="Database unavailable",
         ) from exc
     return {"status": "healthy"}
@@ -66,7 +72,11 @@ def render_error_page(request: Request, status_code: int, message: str):
 @app.exception_handler(StarletteHTTPException)
 async def http_exception_handler(request: Request, exc: StarletteHTTPException):
     if request.url.path.startswith("/api"):
-        return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
+        return JSONResponse(
+            status_code=exc.status_code,
+            content={"detail": exc.detail},
+            headers=exc.headers,
+        )
 
     detail = (
         exc.detail

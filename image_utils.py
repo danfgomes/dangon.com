@@ -7,6 +7,8 @@ from starlette.concurrency import run_in_threadpool
 
 from src.config import settings
 
+Image.MAX_IMAGE_PIXELS = 25_000_000
+
 
 def _get_s3_client():
     return boto3.client(

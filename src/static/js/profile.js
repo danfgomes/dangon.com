@@ -47,8 +47,20 @@ document.addEventListener("DOMContentLoaded", async () => {
             });
 
             if (response.ok) {
+                const updated = await response.json().catch(() => ({}));
                 clearUserCache();
-                showFeedbackModal('successModal', 'successMessage', 'Perfil atualizado com sucesso!');
+                if (updated.is_verified === false && updated.email) {
+                    const msg = 'Perfil atualizado! Enviamos um código de verificação para o seu novo e-mail.';
+                    showFeedbackModal('successModal', 'successMessage', msg);
+                    const modalEl = document.getElementById('successModal');
+                    if (modalEl) {
+                        modalEl.addEventListener('hidden.bs.modal', () => {
+                            window.location.href = `/verify-email?email=${encodeURIComponent(updated.email)}&sent=1`;
+                        }, { once: true });
+                    }
+                } else {
+                    showFeedbackModal('successModal', 'successMessage', 'Perfil atualizado com sucesso!');
+                }
             } else {
                 const errorData = await response.json().catch(() => ({}));
                 const mensagem = errorData.detail ? getErrorMessage(errorData) : "Erro ao atualizar perfil.";

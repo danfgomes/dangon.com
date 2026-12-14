@@ -1,4 +1,5 @@
 import hashlib
+import hmac
 import secrets
 from datetime import UTC, datetime, timedelta
 from typing import cast
@@ -36,6 +37,21 @@ def generate_reset_token() -> str:
 
 def hash_reset_token(token: str) -> str:
     return hashlib.sha256(token.encode()).hexdigest()
+
+
+def generate_verification_code() -> str:
+    return f"{secrets.randbelow(1_000_000):06d}"
+
+
+def hash_verification_code(email: str, code: str) -> str:
+    key = settings.SECRET_KEY.get_secret_value().encode()
+    msg = f"{email.strip().lower()}:{code.strip()}".encode()
+    return hmac.new(key, msg, hashlib.sha256).hexdigest()
+
+
+def verify_verification_code(email: str, code: str, expected_hash: str) -> bool:
+    computed = hash_verification_code(email, code)
+    return hmac.compare_digest(computed, expected_hash)
 
 
 def create_access_token(data: dict, expires_delta: timedelta | None = None) -> str:

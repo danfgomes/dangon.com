@@ -1,0 +1,88 @@
+name: Test and Deploy to EC2
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Run Tests
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: app_user
+          POSTGRES_PASSWORD: app_password
+          POSTGRES_DB: app_db_testing
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd="pg_isready -U app_user -d app_db_testing"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Run pytest
+        run: uv run pytest
+
+  deploy:
+    name: Deploy to EC2
+    needs: test
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.2.2
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script_stop: true
+          script: |
+            set -euo pipefail
+            export PATH="$HOME/.local/bin:$PATH"
+
+            cd /home/ubuntu/blog
+            git fetch origin main
+            git checkout main
+            git pull --ff-only origin main
+
+            uv sync --frozen --no-dev
+            uv run alembic upgrade head
+
+            sudo systemctl restart dangon
+            sudo systemctl is-active --quiet dangon
+
+            for i in 1 2 3 4 5; do
+              if curl -fsS http://127.0.0.1:8000/health > /dev/null; then
+                echo "Deploy concluido com sucesso! /health respondeu OK."
+                exit 0
+              fi
+              sleep 2
+            done
+
+            echo "Erro: /health nao respondeu apos reiniciar o servico."
+            sudo journalctl -u dangon -n 30 --no-pager
+            exit 1

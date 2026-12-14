@@ -32,6 +32,21 @@ async def test_reset_password_page_sets_referrer_policy(client: AsyncClient):
 
 
 @pytest.mark.anyio
+async def test_verify_email_page_sets_referrer_policy(client: AsyncClient):
+    response = await client.get("/verify-email")
+    assert response.status_code == 200
+    assert "text/html" in response.headers["content-type"]
+    assert response.headers.get("referrer-policy") == "no-referrer"
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize("docs_path", ["/docs", "/redoc", "/openapi.json"])
+async def test_docs_disabled_in_production(client: AsyncClient, docs_path: str):
+    response = await client.get(docs_path)
+    assert response.status_code == 404
+
+
+@pytest.mark.anyio
 async def test_post_pages_with_data_and_not_found(
     client: AsyncClient, db_session: AsyncSession
 ):

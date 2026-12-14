@@ -117,6 +117,17 @@ async def reset_password_page(request: Request):
     return response
 
 
+@router.get("/verify-email", name="verify_email_page", include_in_schema=False)
+async def verify_email_page(request: Request):
+    response = templates.TemplateResponse(
+        request,
+        "verify_email.html",
+        {"title": "Verify Email"},
+    )
+    response.headers["Referrer-policy"] = "no-referrer"
+    return response
+
+
 @router.get("/account", name="account_management_page")
 async def account_management_page(request: Request):
     return templates.TemplateResponse(

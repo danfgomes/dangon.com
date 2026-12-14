@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Confirmar E-mail | Dangon-dev{% endblock %}
+
+{% block styles %}
+<link href="{{ url_for('static', path='css/forgot_password.css') }}" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+<main class="forgot-wrapper">
+    <div class="forgot-grid">
+        <section class="forgot-info">
+            <a href="{{ url_for('home') }}" class="back-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                VOLTAR PARA O INÍCIO
+            </a>
+
+            <h1 class="forgot-title">Confirmar<br>seu e-mail</h1>
+
+            <p class="forgot-description" id="verify-description">
+                Digite o código de 6 dígitos enviado para o seu e-mail ou clique no link de confirmação recebido para concluir seu cadastro.
+            </p>
+        </section>
+
+        <section class="forgot-card">
+            <div id="verify-status-box">
+                <p id="verify-status-message" class="feedback-message" style="margin-top: 0; display: none;" aria-live="polite"></p>
+
+                <a href="/?login=true" id="go-to-login-btn" class="btn-submit" style="display: none; text-decoration: none;">
+                    <span>ENTRAR NA MINHA CONTA</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </a>
+            </div>
+
+            <form id="verify-code-form">
+                <div class="form-group">
+                    <label for="verify-email-input" class="form-label">SEU E-MAIL</label>
+                    <div class="input-wrapper">
+                        <input type="email" id="verify-email-input" name="email" placeholder="voce@exemplo.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 1.25rem;">
+                    <label for="verify-code-input" class="form-label">CÓDIGO DE VERIFICAÇÃO (6 DÍGITOS)</label>
+                    <div class="input-wrapper">
+                        <input
+                            type="text"
+                            id="verify-code-input"
+                            name="code"
+                            class="code-input"
+                            placeholder="000000"
+                            inputmode="numeric"
+                            pattern="\d{6}"
+                            maxlength="6"
+                            autocomplete="one-time-code"
+                            required
+                        >
+                    </div>
+                    <span class="input-hint">Verifique também sua caixa de spam. O código expira em 15 minutos.</span>
+                </div>
+
+                <button type="submit" id="verify-code-btn" class="btn-submit">
+                    <span>CONFIRMAR CÓDIGO</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </button>
+
+                <div id="code-feedback" class="feedback-message" aria-live="polite"></div>
+            </form>
+
+            <div id="resend-section" class="verify-resend-box">
+                <p class="verify-resend-text">Não recebeu o código ou o link expirou?</p>
+                <button type="button" id="resend-code-btn" class="btn-resend-link">
+                    REENVIAR CÓDIGO E LINK
+                </button>
+                <div id="resend-feedback" class="feedback-message" aria-live="polite"></div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<script type="module" src="{{ url_for('static', path='js/verify_email.js') }}"></script>
+{% endblock %}

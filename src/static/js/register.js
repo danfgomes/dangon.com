@@ -25,17 +25,10 @@ document.addEventListener("DOMContentLoaded", () => {
             });
 
             if (response.ok) {
+                const data = await response.json().catch(() => ({}));
+                const registeredEmail = data.email || payload.email;
                 cadastroForm.reset();
-                if (document.getElementById('successModal')) {
-                    showFeedbackModal('successModal', 'successMessage', 'Conta criada com sucesso! Redirecionando...');
-                    document.getElementById('successModal').addEventListener('hidden.bs.modal', () => {
-                        window.location.href = "/";
-                    }, { once: true });
-                } else {
-                    alert('Conta criada com sucesso!');
-                    window.location.href = "/";
-                }
-                setTimeout(() => { window.location.href = "/"; }, 2500);
+                window.location.href = `/verify-email?email=${encodeURIComponent(registeredEmail)}&sent=1`;
             } else {
                 const errorData = await response.json().catch(() => ({}));
                 const mensagem = errorData.detail ? getErrorMessage(errorData) : "Erro ao cadastrar usuário.";

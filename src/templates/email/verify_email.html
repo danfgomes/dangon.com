@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Verify Your Email</title>
+    </head>
+    <body style="margin: 0;
+                 padding: 0;
+                 font-family: Arial, Helvetica, sans-serif;
+                 background-color: #f4f4f4">
+        <table role="presentation"
+               width="100%"
+               cellspacing="0"
+               cellpadding="0"
+               style="background-color: #f4f4f4;
+                      padding: 20px 0">
+            <tr>
+                <td align="center">
+                    <table role="presentation"
+                           width="600"
+                           cellspacing="0"
+                           cellpadding="0"
+                           style="background-color: #ffffff;
+                                  border-radius: 8px;
+                                  overflow: hidden">
+                        <!-- Header -->
+                        <tr>
+                            <td style="background-color: antiquewhite; padding: 30px; text-align: center;">
+                                <h1 style="margin: 0; color: #333333; font-size: 24px;">Dangon.com</h1>
+                            </td>
+                        </tr>
+                        <!-- Body -->
+                        <tr>
+                            <td style="padding: 40px 30px;">
+                                <h2 style="margin: 0 0 20px 0; color: #333333; font-size: 20px;">Verify Your Email Address</h2>
+                                <p style="margin: 0 0 15px 0;
+                                          color: #555555;
+                                          font-size: 16px;
+                                          line-height: 1.5">Hi {{ username }},</p>
+                                <p style="margin: 0 0 20px 0;
+                                          color: #555555;
+                                          font-size: 16px;
+                                          line-height: 1.5">
+                                    Thanks for creating an account on Dangon.com! Enter the 6-digit verification code below on the confirmation page to verify your email address:
+                                </p>
+                                <!-- Verification Code -->
+                                <table role="presentation"
+                                       cellspacing="0"
+                                       cellpadding="0"
+                                       style="margin: 0 auto 25px auto">
+                                    <tr>
+                                        <td style="background-color: #f8f6f2;
+                                                   border: 2px dashed #262523;
+                                                   border-radius: 6px;
+                                                   padding: 18px 36px;
+                                                   text-align: center;">
+                                            <span style="font-family: 'Courier New', Courier, monospace;
+                                                         font-size: 32px;
+                                                         font-weight: bold;
+                                                         letter-spacing: 8px;
+                                                         color: #262523;">{{ code }}</span>
+                                        </td>
+                                    </tr>
+                                </table>
+                                <p style="margin: 0 0 20px 0;
+                                          color: #555555;
+                                          font-size: 15px;
+                                          line-height: 1.5;
+                                          text-align: center;">
+                                    Or confirm directly by clicking the button below:
+                                </p>
+                                <!-- Button -->
+                                <table role="presentation"
+                                       cellspacing="0"
+                                       cellpadding="0"
+                                       style="margin: 0 auto 25px auto">
+                                    <tr>
+                                        <td style="background-color: antiquewhite; border-radius: 5px;">
+                                            <a href="{{ verify_url }}"
+                                               style="display: inline-block;
+                                                      padding: 15px 30px;
+                                                      color: #333333;
+                                                      text-decoration: none;
+                                                      font-size: 16px;
+                                                      font-weight: bold">Verify Email</a>
+                                        </td>
+                                    </tr>
+                                </table>
+                                <p style="margin: 0 0 15px 0;
+                                          color: #777777;
+                                          font-size: 14px;
+                                          line-height: 1.5">
+                                    This code and link will expire in <strong>{{ expiration_minutes }} minutes</strong>.
+                                </p>
+                                <p style="margin: 0 0 15px 0;
+                                          color: #777777;
+                                          font-size: 14px;
+                                          line-height: 1.5">
+                                    If you didn't request this, you can safely ignore this email.
+                                </p>
+                                <!-- Fallback Link -->
+                                <p style="margin: 25px 0 0 0;
+                                          color: #999999;
+                                          font-size: 12px;
+                                          line-height: 1.5">
+                                    If the button doesn't work, copy and paste this link into your browser:
+                                    <br>
+                                    <a href="{{ verify_url }}" style="color: #527c9f; word-break: break-all;">{{ verify_url }}</a>
+                                </p>
+                            </td>
+                        </tr>
+                        <!-- Footer -->
+                        <tr>
+                            <td style="background-color: #f8f9fa;
+                                       padding: 20px 30px;
+                                       text-align: center;
+                                       border-top: 1px solid #eeeeee">
+                                <p style="margin: 0; color: #999999; font-size: 12px;">
+                                    This is an automated message from Dangon.com.
+                                    <br>
+                                    Please do not reply to this email.
+                                </p>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </body>
+</html>

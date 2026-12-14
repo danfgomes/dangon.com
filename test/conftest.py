@@ -15,6 +15,7 @@ os.environ["AWS_SECRET_ACCESS_KEY"] = "testing"
 os.environ["AWS_DEFAULT_REGION"] = "us-east-2"
 
 from collections.abc import AsyncGenerator
+from unittest.mock import AsyncMock, patch
 
 import boto3
 import pytest
@@ -27,6 +28,7 @@ from sqlalchemy.pool import NullPool
 from src.database import Base, get_db
 from src.main import app
 from src.models import User
+from src.routers.users import email_rate_limiter, profile_picture_rate_limiter
 
 pytest_plugins = ["anyio"]
 
@@ -93,6 +95,24 @@ def mocked_aws():
         yield s3
 
 
+@pytest.fixture(autouse=True)
+def reset_rate_limiters():
+    profile_picture_rate_limiter.reset()
+    email_rate_limiter.reset()
+    yield
+    profile_picture_rate_limiter.reset()
+    email_rate_limiter.reset()
+
+
+@pytest.fixture(autouse=True)
+def mock_verification_email():
+    with patch(
+        "src.routers.users.send_verification_email",
+        new_callable=AsyncMock,
+    ) as mock_send:
+        yield mock_send
+
+
 @pytest.fixture
 async def client(
     db_session: AsyncSession,
@@ -118,17 +138,34 @@ async def create_test_user(
     username: str = "testuser",
     email: str = "test@example.com",
     password: str = "testpassword123",
+    verified: bool = True,
 ) -> dict:
-    response = await client.post(
-        "/api/users/create",
-        json={
-            "username": username,
-            "email": email,
-            "password": password,
-        },
+    with patch(
+        "src.routers.users.send_verification_email",
+        new_callable=AsyncMock,
+    ) as mock_send:
+        response = await client.post(
+            "/api/users/create",
+            json={
+                "username": username,
+                "email": email,
+                "password": password,
+            },
+        )
+    assert response.status_code == 202, f"Failed to start registration: {response.text}"
+
+    if not verified:
+        return response.json()
+
+    code = mock_send.call_args.kwargs["code"]
+    verify_resp = await client.post(
+        "/api/users/verify-email",
+        json={"email": email, "code": code},
     )
-    assert response.status_code == 201, f"Failed to create user: {response.text}"
-    return response.json()
+    assert verify_resp.status_code == 200, (
+        f"Failed to verify test user: {verify_resp.text}"
+    )
+    return verify_resp.json()["user"]
 
 
 async def login_user(
