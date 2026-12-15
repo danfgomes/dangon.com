@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
   <link href="{{ url_for('static', path='css/global.css') }}" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap" rel="stylesheet">
 
   {% block styles %}
   {% endblock %}
@@ -102,201 +102,58 @@
 
   <!-- Modal de Criar Post -->
   <div class="modal fade" id="createPostModal" tabindex="-1" aria-labelledby="createPostModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
-      <div class="modal-content post-modal" data-bs-theme="light">
-        <form id="createPostForm" novalidate>
-          <div class="post-modal__header">
-            <div class="post-modal__heading">
-              <span class="post-modal__badge">Nova publicação</span>
-              <h2 class="post-modal__title" id="createPostModalLabel">Compartilhe uma ideia</h2>
-              <p class="post-modal__subtitle">Escreva com formatação, adicione uma imagem de capa e publique direto no blog.</p>
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <form id="createPostForm">
+          <div class="modal-header border-0 pb-0">
+            <div>
+              <span class="modal-label">NOVA PUBLICAÇÃO</span>
+              <h2 class="modal-title" id="createPostModalLabel">Compartilhe uma ideia</h2>
+              <p class="modal-subtitle">Transforme seus pensamentos em algo que vale a pena guardar.</p>
             </div>
-            <button type="button" class="post-modal__close" data-bs-dismiss="modal" aria-label="Fechar">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
-              </svg>
-            </button>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
 
-          <div class="post-modal__body">
-            <!-- Título -->
-            <div class="post-field">
-              <div class="post-field__label-row">
-                <label for="postTitle" class="post-field__label">Título</label>
-                <span id="titleCharCount" class="field-counter">0 / 100</span>
-              </div>
-              <input
-                type="text"
-                id="postTitle"
-                name="title"
-                class="post-title-input"
-                maxlength="100"
-                placeholder="Dê um título marcante à sua ideia..."
-                required
-              >
+          <div class="modal-body">
+            <input type="text" name="title" class="title-input" placeholder="Dê um título à sua ideia..." required>
+
+            <div class="editor-toolbar mb-2">
+              <button type="button" class="tool-btn"><b>B</b></button>
+              <button type="button" class="tool-btn"><i>I</i></button>
+              <button type="button" class="tool-btn"><u>U</u></button>
+              <button type="button" class="tool-btn">🔗</button>
+              <span class="divider">|</span>
             </div>
 
-            <!-- Categoria -->
-            <div class="post-field">
-              <span class="post-field__label">Categoria</span>
-              <div class="category-chips" role="radiogroup" aria-label="Categoria da publicação">
-                <label class="category-chip">
-                  <input type="radio" name="category" value="Back-end" required>
-                  <span>Back-end</span>
-                </label>
-                <label class="category-chip">
-                  <input type="radio" name="category" value="Front-end">
-                  <span>Front-end</span>
-                </label>
-                <label class="category-chip">
-                  <input type="radio" name="category" value="DevOps">
-                  <span>DevOps</span>
-                </label>
-                <label class="category-chip">
-                  <input type="radio" name="category" value="IA e Machine Learning">
-                  <span>IA e Machine Learning</span>
-                </label>
-                <label class="category-chip">
-                  <input type="radio" name="category" value="Geral">
-                  <span>Geral</span>
-                </label>
+            <textarea name="content" class="content-textarea" rows="6" placeholder="Comece a escrever. Não precisa estar perfeito..." required></textarea>
+            <div class="char-count text-end text-muted small mb-3">0 / 4.000</div>
+
+            <div class="upload-box mb-3 border p-3 rounded">
+              <div class="upload-info">
+                <strong>Adicione uma imagem</strong><br>
+                <span class="text-muted small">PNG ou JPG, até 10 MB</span>
               </div>
+              <input type="file" name="image" id="postImage" accept="image/png, image/jpeg" style="display: none;">
+              <button type="button" class="upload-btn btn btn-outline-secondary mt-2" onclick="document.getElementById('postImage').click()">Escolher arquivo</button>
             </div>
 
-            <!-- Editor de Conteúdo -->
-            <div class="post-field">
-              <div class="post-field__label-row">
-                <label id="postContentLabel" class="post-field__label">Conteúdo</label>
-                <span id="contentCharCount" class="field-counter">0 / 4.000</span>
+            <div class="topics-box">
+              <span class="topics-label">🏷️ Categoria</span>
+              <div class="topics-container mt-2">
+                <select name="category" class="form-select form-select-sm w-50" required>
+                  <option value="" disabled selected>Selecione uma categoria</option>
+                  <option value="back-end">back-end</option>
+                  <option value="front-end">front-end</option>
+                  <option value="Devops">Devops</option>
+                  <option value="Ia e Machine Learning">IA e Machine Learning</option>
+                  <option value="Geral">Geral</option>
+                </select>
               </div>
-
-              <div class="editor-card" id="editorCard">
-                <div class="editor-toolbar" role="toolbar" aria-label="Formatação de texto">
-                  <button type="button" class="tool-btn" data-command="bold" title="Negrito (Ctrl+B)" aria-label="Negrito" aria-pressed="false">
-                    <strong>B</strong>
-                  </button>
-                  <button type="button" class="tool-btn" data-command="italic" title="Itálico (Ctrl+I)" aria-label="Itálico" aria-pressed="false">
-                    <em>I</em>
-                  </button>
-                  <button type="button" class="tool-btn" data-command="underline" title="Sublinhado (Ctrl+U)" aria-label="Sublinhado" aria-pressed="false">
-                    <u>U</u>
-                  </button>
-
-                  <span class="toolbar-divider" aria-hidden="true"></span>
-
-                  <button type="button" class="tool-btn" data-command="insertUnorderedList" title="Lista com marcadores" aria-label="Lista com marcadores" aria-pressed="false">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <line x1="9" y1="6" x2="20" y2="6"></line>
-                      <line x1="9" y1="12" x2="20" y2="12"></line>
-                      <line x1="9" y1="18" x2="20" y2="18"></line>
-                      <circle cx="4" cy="6" r="1.2" fill="currentColor"></circle>
-                      <circle cx="4" cy="12" r="1.2" fill="currentColor"></circle>
-                      <circle cx="4" cy="18" r="1.2" fill="currentColor"></circle>
-                    </svg>
-                  </button>
-
-                  <button type="button" class="tool-btn" data-command="link" id="linkToolBtn" title="Inserir link (Ctrl+K)" aria-label="Inserir link" aria-pressed="false">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-                      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-                    </svg>
-                  </button>
-
-                  <button type="button" class="tool-btn" data-command="removeFormat" title="Limpar formatação" aria-label="Limpar formatação">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M4 7V4h16v3"></path>
-                      <path d="M9 20h6"></path>
-                      <path d="M12 4v16"></path>
-                      <line x1="3" y1="21" x2="21" y2="3"></line>
-                    </svg>
-                  </button>
-                </div>
-
-                <!-- Barra inline de link -->
-                <div class="link-popover" id="linkPopover" hidden>
-                  <input
-                    type="url"
-                    id="linkUrlInput"
-                    class="link-popover__input"
-                    placeholder="https://exemplo.com"
-                    aria-label="Endereço do link"
-                  >
-                  <button type="button" class="link-popover__btn link-popover__btn--apply" id="applyLinkBtn">Aplicar</button>
-                  <button type="button" class="link-popover__btn link-popover__btn--remove" id="removeLinkBtn" hidden>Remover</button>
-                  <button type="button" class="link-popover__btn link-popover__btn--cancel" id="cancelLinkBtn">Cancelar</button>
-                </div>
-
-                <div
-                  id="postContentEditor"
-                  class="post-editor-surface"
-                  contenteditable="true"
-                  role="textbox"
-                  aria-multiline="true"
-                  aria-labelledby="postContentLabel"
-                  data-placeholder="Comece a escrever. Selecione trechos para aplicar negrito, itálico, sublinhado ou links..."
-                ></div>
-
-                <textarea id="postContentHidden" name="content" class="d-none" tabindex="-1" aria-hidden="true"></textarea>
-              </div>
-              <p id="postFormError" class="post-field__error" role="alert" hidden></p>
             </div>
+          </div> <!-- Fechamento corrigido da modal-body -->
 
-            <!-- Anexo de Imagem -->
-            <div class="post-field">
-              <span class="post-field__label">
-                Imagem de capa <span class="post-field__optional">(opcional)</span>
-              </span>
-
-              <div class="upload-dropzone" id="uploadDropzone">
-                <input
-                  type="file"
-                  name="image"
-                  id="postImage"
-                  accept="image/png,image/jpeg,image/webp"
-                  class="d-none"
-                >
-
-                <div class="upload-empty" id="uploadEmptyState">
-                  <div class="upload-empty__icon" aria-hidden="true">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="3" y="3" width="18" height="18" rx="3" ry="3"></rect>
-                      <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                      <polyline points="21 15 16 10 5 21"></polyline>
-                    </svg>
-                  </div>
-                  <div class="upload-empty__copy">
-                    <strong>Arraste uma imagem ou clique para anexar</strong>
-                    <span>PNG, JPG ou WEBP &middot; até 5 MB</span>
-                  </div>
-                  <button type="button" class="upload-select-btn" id="selectImageBtn">Escolher arquivo</button>
-                </div>
-
-                <div class="upload-preview" id="uploadPreviewState" hidden>
-                  <img id="imagePreviewThumb" class="upload-preview__thumb" src="" alt="Pré-visualização da imagem selecionada">
-                  <div class="upload-preview__meta">
-                    <strong id="imageFileName" class="upload-preview__name"></strong>
-                    <span id="imageFileSize" class="upload-preview__size"></span>
-                  </div>
-                  <div class="upload-preview__actions">
-                    <button type="button" class="upload-action-btn" id="changeImageBtn">Trocar</button>
-                    <button type="button" class="upload-action-btn upload-action-btn--danger" id="removeImageBtn">Remover</button>
-                  </div>
-                </div>
-              </div>
-              <p id="uploadError" class="post-field__error" role="alert" hidden></p>
-            </div>
-          </div>
-
-          <div class="post-modal__footer">
-            <span class="post-modal__shortcuts">Ctrl+B negrito &middot; Ctrl+U sublinhado &middot; Ctrl+K link</span>
-            <div class="post-modal__actions">
-              <button type="button" class="post-btn-cancel" data-bs-dismiss="modal">Cancelar</button>
-              <button type="submit" class="publish-btn" id="publishPostBtn">
-                <span class="publish-btn__label">Publicar</span>
-                <span class="publish-btn__arrow" aria-hidden="true">&rarr;</span>
-              </button>
-            </div>
+          <div class="modal-footer border-0">
+            <button type="submit" class="publish-btn btn btn-primary w-25">Publicar &rarr;</button>
           </div>
         </form>
       </div>

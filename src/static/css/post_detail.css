@@ -60,72 +60,13 @@
 .post-body {
   max-width: 650px;
   margin: 0 auto 60px;
-  font-size: 0.98rem;
-  color: #333333;
-  line-height: 1.85;
-  word-break: break-word;
 }
 
-.post-body p,
-.post-body div {
-  font-size: 0.98rem;
-  color: #333333;
-  line-height: 1.85;
-  margin-bottom: 20px;
-}
-
-.post-body p:last-child,
-.post-body div:last-child {
-  margin-bottom: 0;
-}
-
-.post-body strong,
-.post-body b {
-  font-weight: 800;
-  color: #141414;
-}
-
-.post-body em,
-.post-body i {
-  font-style: italic;
-}
-
-.post-body u {
-  text-decoration: underline;
-  text-decoration-color: #c2593f;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1.5px;
-}
-
-.post-body a {
-  color: #c2593f;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  font-weight: 600;
-  transition: color 0.18s ease;
-}
-
-.post-body a:hover {
-  color: #963f2a;
-}
-
-.post-body ul,
-.post-body ol {
-  padding-left: 24px;
-  margin: 0 0 22px;
-}
-
-.post-body li {
-  margin-bottom: 8px;
-  line-height: 1.75;
-}
-
-.post-body blockquote {
-  border-left: 3px solid #c2593f;
-  padding-left: 18px;
-  margin: 22px 0;
-  color: #555;
-  font-style: italic;
+.post-body p {
+  font-size: 0.95rem;
+  color: #444;
+  line-height: 1.8;
+  margin-bottom: 25px;
 }
 
 .post-divider {

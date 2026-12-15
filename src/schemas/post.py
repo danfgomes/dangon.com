@@ -6,8 +6,8 @@ from .user import UserPublic
 
 
 class PostBase(BaseModel):
-    title: str = Field(min_length=1, max_length=100)
-    content: str = Field(min_length=1, max_length=10000)
+    title: str = Field(min_length=1, max_length=255)
+    content: str = Field(min_length=1, max_length=2000)
     category: str = Field(min_length=1, max_length=50)
 
 
@@ -16,8 +16,8 @@ class PostCreate(PostBase):
 
 
 class PostUpdate(BaseModel):
-    title: str | None = Field(default=None, min_length=1, max_length=100)
-    content: str | None = Field(default=None, min_length=1, max_length=10000)
+    title: str | None = Field(default=None, min_length=1, max_length=255)
+    content: str | None = Field(default=None, min_length=1, max_length=2000)
 
 
 class PostResponse(BaseModel):
