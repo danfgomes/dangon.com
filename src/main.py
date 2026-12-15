@@ -13,6 +13,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from src.config import settings
 from src.database import get_db
+from src.routers import comments as comments_router
 from src.routers import pages as pages_router
 from src.routers import posts as posts_router
 from src.routers import users
@@ -35,6 +36,7 @@ templates = Jinja2Templates(directory=TEMPLATES_DIR)
 
 app.include_router(users.router)
 app.include_router(posts_router.router)
+app.include_router(comments_router.router)
 
 app.include_router(pages_router.router)
 

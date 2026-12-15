@@ -28,6 +28,7 @@ from sqlalchemy.pool import NullPool
 from src.database import Base, get_db
 from src.main import app
 from src.models import User
+from src.routers.comments import comment_rate_limiter
 from src.routers.users import email_rate_limiter, profile_picture_rate_limiter
 
 pytest_plugins = ["anyio"]
@@ -99,9 +100,11 @@ def mocked_aws():
 def reset_rate_limiters():
     profile_picture_rate_limiter.reset()
     email_rate_limiter.reset()
+    comment_rate_limiter.reset()
     yield
     profile_picture_rate_limiter.reset()
     email_rate_limiter.reset()
+    comment_rate_limiter.reset()
 
 
 @pytest.fixture(autouse=True)

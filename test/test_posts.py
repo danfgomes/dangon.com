@@ -250,3 +250,60 @@ async def test_create_post_with_image(client: AsyncClient, db_session: AsyncSess
 
     assert response.status_code == 201, response.text
     assert response.json()["image_file"] is not None
+
+
+@pytest.mark.anyio
+async def test_create_post_preserves_safe_formatting_and_sanitizes_xss(
+    client: AsyncClient, db_session: AsyncSession
+):
+    admin = await create_admin_user(client, db_session)
+    token = await login_user(client, email=admin["email"], password="adminpassword123")
+    headers = auth_header(token)
+
+    raw_html = (
+        "<p>Texto em <strong>negrito</strong>, <u>sublinhado</u> e "
+        '<a href="https://example.com" onclick="alert(1)">link</a>.</p>'
+        "<script>alert('xss')</script>"
+        '<a href="javascript:alert(1)">link invalido</a>'
+    )
+
+    response = await client.post(
+        "/api/posts/",
+        data={
+            "title": "Post Formatado",
+            "content": raw_html,
+            "category": "Back-end",
+        },
+        headers=headers,
+    )
+
+    assert response.status_code == 201, response.text
+    saved_content = response.json()["content"]
+    assert "<strong>negrito</strong>" in saved_content
+    assert "<u>sublinhado</u>" in saved_content
+    assert 'href="https://example.com"' in saved_content
+    assert 'rel="noopener noreferrer"' in saved_content
+    assert "<script>" not in saved_content
+    assert "onclick" not in saved_content
+    assert "javascript:" not in saved_content
+
+
+@pytest.mark.anyio
+async def test_create_post_rejects_empty_html_content(
+    client: AsyncClient, db_session: AsyncSession
+):
+    admin = await create_admin_user(client, db_session)
+    token = await login_user(client, email=admin["email"], password="adminpassword123")
+    headers = auth_header(token)
+
+    response = await client.post(
+        "/api/posts/",
+        data={
+            "title": "Post Vazio",
+            "content": "<p><br></p>",
+            "category": "Geral",
+        },
+        headers=headers,
+    )
+
+    assert response.status_code == 422
