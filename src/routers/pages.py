@@ -64,6 +64,17 @@ async def list_all_posts(
     )
 
 
+@router.get("/posts/new", name="create_post_page")
+async def create_post_page(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="post_create.html",
+        context={
+            "request": request,
+        },
+    )
+
+
 @router.get("/posts/{post_id}")
 async def post_detail(
     post_id: int, request: Request, db: AsyncSession = Depends(get_db)

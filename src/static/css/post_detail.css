@@ -60,13 +60,115 @@
 .post-body {
   max-width: 650px;
   margin: 0 auto 60px;
+  font-size: 0.98rem;
+  color: #333333;
+  line-height: 1.85;
+  word-break: break-word;
 }
 
-.post-body p {
-  font-size: 0.95rem;
-  color: #444;
-  line-height: 1.8;
-  margin-bottom: 25px;
+.post-body p,
+.post-body div {
+  font-size: 0.98rem;
+  color: #333333;
+  line-height: 1.85;
+  margin-bottom: 20px;
+}
+
+.post-body p:last-child,
+.post-body div:last-child {
+  margin-bottom: 0;
+}
+
+.post-body h2 {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #1a1a1a;
+  line-height: 1.25;
+  margin: 30px 0 14px;
+}
+
+.post-body h3 {
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  line-height: 1.35;
+  margin: 24px 0 10px;
+}
+
+.post-body strong,
+.post-body b {
+  font-weight: 800;
+  color: #141414;
+}
+
+.post-body em,
+.post-body i {
+  font-style: italic;
+}
+
+.post-body u {
+  text-decoration: underline;
+  text-decoration-color: #c2593f;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+
+.post-body a {
+  color: #c2593f;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+
+.post-body a:hover {
+  color: #963f2a;
+}
+
+.post-body blockquote {
+  border-left: 3px solid #e5c85c;
+  padding: 6px 0 6px 18px;
+  margin: 22px 0;
+  color: #555;
+  font-style: italic;
+}
+
+.post-body pre {
+  margin: 22px 0;
+  padding: 20px 24px;
+  border-radius: 6px;
+  background-color: #2a2826;
+  color: #ebe6db;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
+.post-body pre code {
+  font-family: inherit;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+
+.post-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background-color: #ebe2d0;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.post-body ul,
+.post-body ol {
+  padding-left: 24px;
+  margin: 0 0 22px;
+}
+
+.post-body li {
+  margin-bottom: 8px;
+  line-height: 1.75;
 }
 
 .post-divider {

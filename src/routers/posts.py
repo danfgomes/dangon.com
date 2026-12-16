@@ -20,6 +20,7 @@ from image_utils import delete_post_image, process_post_image, upload_post_image
 from src.auth import get_admin_user
 from src.config import settings
 from src.database import get_db
+from src.html_sanitizer import sanitize_post_html
 from src.models import Post, User
 from src.schemas.post import (
     PaginatedPostsResponse,
@@ -39,11 +40,24 @@ async def create_post(
     title: Annotated[str, Form()],
     content: Annotated[str, Form()],
     category: Annotated[str, Form()],
+    reading_time_min: Annotated[int | None, Form()] = None,
     image: Annotated[UploadFile | None, File()] = None,
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(get_admin_user),
 ):
-    post_data = PostCreate(title=title, content=content, category=category)
+    sanitized_content = sanitize_post_html(content)
+    if not sanitized_content:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail="O conteúdo da publicação não pode ficar vazio.",
+        )
+
+    post_data = PostCreate(
+        title=title.strip(),
+        content=sanitized_content,
+        category=category.strip(),
+        reading_time_min=reading_time_min if reading_time_min is not None else 5,
+    )
 
     image_filename = None
     if image and image.filename:
@@ -149,6 +163,14 @@ async def update_post(
         )
 
     update_data = post_update.model_dump(exclude_unset=True)
+    if "content" in update_data and update_data["content"] is not None:
+        sanitized_content = sanitize_post_html(update_data["content"])
+        if not sanitized_content:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+                detail="O conteúdo da publicação não pode ficar vazio.",
+            )
+        update_data["content"] = sanitized_content
     for key, value in update_data.items():
         setattr(db_post, key, value)
 

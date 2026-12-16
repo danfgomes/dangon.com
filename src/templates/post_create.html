@@ -1,82 +1,287 @@
-{% extends "base.html" %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Article — Danfergo.</title>
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/post_create.css') }}">
+</head>
+<body class="editor-page">
+  <!-- Barra Superior -->
+  <header class="editor-topbar">
+    <div class="editor-topbar__inner">
+      <a href="{{ url_for('home') }}" class="editor-brand" title="Voltar para a home">
+        <img src="{{ url_for('static', path='images/sua-foto.jpg') }}" alt="Danfergo." class="editor-brand__avatar">
+        <span class="editor-brand__name">Danfergo.</span>
+      </a>
 
-{% block title %}Criar publicação{% endblock %}
-
-{% block styles %}
-<link rel="stylesheet" href="{{ url_for('static', path='css/post_create.css') }}">
-{% endblock %}
-
-{% block content %}
-<section class="post-create">
-  <div class="container">
-    <div class="post-create__shell">
-      <header class="post-create__top">
-        <div>
-          <span class="post-create__eyebrow">Nova publicação</span>
-          <h1 class="post-create__title">Criar publicação</h1>
-        </div>
-        <span class="post-create__meta">Conte sua história</span>
-      </header>
-
-      <form class="post-form" method="post" action="#">
-        <div class="post-form__grid">
-          <div class="field field--full">
-            <label for="title">Título</label>
-            <input
-              id="title"
-              name="title"
-              type="text"
-              placeholder="Ex.: O impacto do design brutalista na web"
-              required
-            >
-          </div>
-
-          <div class="field">
-            <label for="category">Categoria</label>
-            <select id="category" name="category" required>
-              <option value="">Selecione</option>
-              <option value="Design">Design</option>
-              <option value="Backend">Backend</option>
-              <option value="Frontend">Frontend</option>
-              <option value="Carreira">Carreira</option>
-              <option value="Reflexão">Reflexão</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="reading_time_min">Tempo de leitura</label>
-            <input
-              id="reading_time_min"
-              name="reading_time_min"
-              type="number"
-              min="1"
-              max="60"
-              value="5"
-              required
-            >
-          </div>
-
-          <div class="field field--full">
-            <label for="content">Conteúdo</label>
-            <textarea
-              id="content"
-              name="content"
-              placeholder="Escreva o texto da sua publicação..."
-              required
-            ></textarea>
-          </div>
+      <div class="editor-topbar__actions">
+        <div class="draft-status" id="draftStatus" aria-live="polite">
+          <svg class="draft-status__icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5"></circle>
+            <polyline points="8.5 12.2 10.9 14.6 15.8 9.7"></polyline>
+          </svg>
+          <span id="draftStatusText">Draft saved</span>
         </div>
 
-        <div class="post-form__actions">
-          <span class="post-form__hint">Seu texto será salvo no modelo de post do projeto.</span>
-
-          <div class="button-row">
-            <a href="{{ url_for('homepost') }}" class="btn btn--ghost">Cancelar</a>
-            <button type="submit" class="btn">Publicar</button>
-          </div>
-        </div>
-      </form>
+        <button type="button" id="previewToggleBtn" class="topbar-preview-btn">Preview</button>
+        <button type="button" id="publishBtn" class="topbar-publish-btn">PUBLISH</button>
+      </div>
     </div>
-  </div>
-</section>
-{% endblock %}
+  </header>
+
+  <!-- Toast de Feedback -->
+  <div id="editorToast" class="editor-toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Área Principal -->
+  <main class="editor-shell">
+    <div class="editor-workspace">
+      <!-- Coluna Esquerda: Editor / Preview -->
+      <section class="editor-column" aria-label="Editor do artigo">
+        <div id="editorPane">
+          <div class="editor-eyebrow">
+            <span class="editor-eyebrow__line" aria-hidden="true"></span>
+            <span>NEW ARTICLE</span>
+          </div>
+
+          <textarea
+            id="articleTitle"
+            name="title"
+            class="editor-title-input"
+            rows="1"
+            maxlength="100"
+            placeholder="Enter article title..."
+            aria-label="Article title"
+          ></textarea>
+
+          <textarea
+            id="articleSubtitle"
+            name="subtitle"
+            class="editor-subtitle-input"
+            rows="1"
+            maxlength="240"
+            placeholder="Write a brief summary or subtitle..."
+            aria-label="Article subtitle"
+          ></textarea>
+
+          <!-- Barra de Formatação -->
+          <div class="editor-toolbar" role="toolbar" aria-label="Formatação do texto">
+            <button type="button" class="tool-btn tool-btn--serif" data-cmd="bold" title="Negrito (Ctrl+B)" aria-label="Negrito" aria-pressed="false">
+              <strong>B</strong>
+            </button>
+            <button type="button" class="tool-btn tool-btn--serif" data-cmd="italic" title="Itálico (Ctrl+I)" aria-label="Itálico" aria-pressed="false">
+              <em>I</em>
+            </button>
+            <button type="button" class="tool-btn tool-btn--serif" data-cmd="underline" title="Sublinhado (Ctrl+U)" aria-label="Sublinhado" aria-pressed="false">
+              <u>U</u>
+            </button>
+
+            <span class="toolbar-sep" aria-hidden="true"></span>
+
+            <button type="button" class="tool-btn tool-btn--heading" data-cmd="h2" title="Título H2" aria-label="Título H2" aria-pressed="false">
+              H2
+            </button>
+            <button type="button" class="tool-btn tool-btn--heading" data-cmd="h3" title="Subtítulo H3" aria-label="Subtítulo H3" aria-pressed="false">
+              H3
+            </button>
+
+            <span class="toolbar-sep" aria-hidden="true"></span>
+
+            <button type="button" class="tool-btn" data-cmd="blockquote" title="Citação" aria-label="Citação" aria-pressed="false">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M9.5 11.2c.6.4 1 1.1 1 2 0 1.6-1.2 2.8-2.8 2.8-1.8 0-3.2-1.4-3.2-3.5 0-3.1 2-5.4 4.8-6.4l.7 1.4c-1.7.7-2.8 1.9-3 3.4.5-.2 1.6-.2 2.5.3zm9 0c.6.4 1 1.1 1 2 0 1.6-1.2 2.8-2.8 2.8-1.8 0-3.2-1.4-3.2-3.5 0-3.1 2-5.4 4.8-6.4l.7 1.4c-1.7.7-2.8 1.9-3 3.4.5-.2 1.6-.2 2.5.3z"/>
+              </svg>
+            </button>
+
+            <button type="button" class="tool-btn" data-cmd="codeblock" title="Bloco de código (Ctrl+Shift+C)" aria-label="Bloco de código" aria-pressed="false">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="8 7 3 12 8 17"></polyline>
+                <polyline points="16 7 21 12 16 17"></polyline>
+                <line x1="13.5" y1="5" x2="10.5" y2="19"></line>
+              </svg>
+            </button>
+
+            <span class="toolbar-sep" aria-hidden="true"></span>
+
+            <button type="button" class="tool-btn" data-cmd="link" id="linkToolBtn" title="Inserir link (Ctrl+K)" aria-label="Inserir link" aria-pressed="false">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+              </svg>
+            </button>
+
+            <button type="button" class="tool-btn" data-cmd="image" title="Anexar imagem de capa" aria-label="Anexar imagem de capa">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                <circle cx="8.5" cy="9.5" r="1.4"></circle>
+                <polyline points="21 16 16 11 5 20"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Barra Inline de Link -->
+          <div class="link-bar" id="linkBar" hidden>
+            <input
+              type="url"
+              id="linkUrlInput"
+              class="link-bar__input"
+              placeholder="https://example.com"
+              aria-label="URL do link"
+            >
+            <button type="button" id="applyLinkBtn" class="link-bar__btn link-bar__btn--primary">Apply</button>
+            <button type="button" id="removeLinkBtn" class="link-bar__btn link-bar__btn--danger" hidden>Remove</button>
+            <button type="button" id="cancelLinkBtn" class="link-bar__btn">Cancel</button>
+          </div>
+
+          <!-- Superfície do Editor -->
+          <div
+            id="articleEditor"
+            class="article-editor is-empty"
+            contenteditable="true"
+            role="textbox"
+            aria-multiline="true"
+            aria-label="Conteúdo do artigo"
+            data-placeholder="Start writing your story..."
+          ></div>
+
+          <p id="editorError" class="editor-inline-error" role="alert" hidden></p>
+
+          <!-- Rodapé do Editor -->
+          <footer class="editor-stats">
+            <span id="wordCountLabel">0 words</span>
+            <span class="editor-stats__dot" aria-hidden="true">&middot;</span>
+            <span id="readTimeLabel">1 min read</span>
+          </footer>
+        </div>
+
+        <!-- Modo Preview -->
+        <article id="previewPane" class="article-preview" hidden>
+          <div class="article-preview__meta">
+            <span id="previewCategory" class="article-preview__tag"></span>
+            <span id="previewReadTime" class="article-preview__readtime">1 min read</span>
+          </div>
+          <h1 id="previewTitle" class="article-preview__title"></h1>
+          <p id="previewSubtitle" class="article-preview__subtitle" hidden></p>
+          <figure id="previewCoverWrap" class="article-preview__figure" hidden>
+            <img id="previewCoverImg" src="" alt="Cover preview">
+          </figure>
+          <div id="previewBody" class="article-preview__body"></div>
+        </article>
+      </section>
+
+      <!-- Coluna Direita: Post Settings -->
+      <aside class="settings-sidebar" aria-label="Configurações da postagem">
+        <h2 class="settings-heading">Post settings</h2>
+
+        <!-- Cover Image -->
+        <div class="settings-block">
+          <label class="settings-label">Cover Image</label>
+
+          <div id="coverDropzone" class="cover-dropzone" tabindex="0" role="button" aria-label="Upload cover image">
+            <input
+              type="file"
+              id="coverImageInput"
+              name="image"
+              accept="image/png,image/jpeg,image/webp"
+              hidden
+            >
+
+            <div id="coverEmptyState" class="cover-dropzone__empty">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <span>Upload cover image</span>
+            </div>
+
+            <div id="coverPreviewState" class="cover-preview" hidden>
+              <img id="coverPreviewImg" class="cover-preview__img" src="" alt="Cover image preview">
+              <div class="cover-preview__bar">
+                <div class="cover-preview__info">
+                  <span id="coverFileName" class="cover-preview__name"></span>
+                  <span id="coverFileSize" class="cover-preview__size"></span>
+                </div>
+                <div class="cover-preview__actions">
+                  <button type="button" id="changeCoverBtn" class="cover-action-btn">Change</button>
+                  <button type="button" id="removeCoverBtn" class="cover-action-btn cover-action-btn--remove">Remove</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="settings-hint">16:9 or 4:5 &middot; Up to 5 MB</p>
+          <p id="coverError" class="settings-error" role="alert" hidden></p>
+        </div>
+
+        <!-- Tags -->
+        <div class="settings-block">
+          <label for="tagInput" class="settings-label">Tags</label>
+          <div class="tag-input-row">
+            <input
+              type="text"
+              id="tagInput"
+              class="tag-input"
+              placeholder="Add a tag..."
+              maxlength="28"
+              autocomplete="off"
+            >
+            <button type="button" id="addTagBtn" class="tag-add-btn" aria-label="Add tag" title="Add tag">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+          </div>
+          <div id="tagsList" class="tags-list" aria-label="Selected tags"></div>
+        </div>
+
+        <!-- Article URL -->
+        <div class="settings-block">
+          <span class="settings-label">Article URL</span>
+          <div class="url-preview">
+            <span class="url-preview__prefix">/posts/</span><span id="articleSlug" class="url-preview__slug">new-article</span>
+          </div>
+        </div>
+
+        <!-- More options -->
+        <div class="settings-block settings-block--more">
+          <button
+            type="button"
+            id="moreOptionsToggle"
+            class="more-options-toggle"
+            aria-expanded="false"
+            aria-controls="moreOptionsPanel"
+          >
+            <span>More options</span>
+            <svg class="more-options-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <div id="moreOptionsPanel" class="more-options-panel" hidden>
+            <div class="more-option-row">
+              <label for="readingTimeInput" class="more-option-label">Reading time (min)</label>
+              <input
+                type="number"
+                id="readingTimeInput"
+                class="more-option-input"
+                min="1"
+                max="120"
+                value="1"
+              >
+            </div>
+            <button type="button" id="clearDraftBtn" class="clear-draft-btn">Clear saved draft</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script type="module" src="{{ url_for('static', path='js/post_create.js') }}"></script>
+</body>
+</html>

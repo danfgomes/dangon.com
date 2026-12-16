@@ -11,6 +11,7 @@ from test.conftest import auth_header, create_admin_user, login_user
     [
         "/",
         "/posts",
+        "/posts/new",
         "/create-account",
         "/forgot-password",
         "/account",
