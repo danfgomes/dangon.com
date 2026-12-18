@@ -13,7 +13,7 @@ class CommentCreate(BaseModel):
     def strip_and_validate_content(cls, value: str) -> str:
         cleaned = value.strip()
         if not cleaned:
-            raise ValueError("O comentário não pode estar vazio.")
+            raise ValueError("Comment cannot be empty.")
         return cleaned
 
 

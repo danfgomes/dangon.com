@@ -34,7 +34,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         try {
             if (btnSalvar) {
                 btnSalvar.disabled = true;
-                btnSalvar.textContent = 'Salvando...';
+                btnSalvar.textContent = 'Saving...';
             }
 
             const response = await fetch(`${apiBaseUrl}/${userId}`, {
@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 const updated = await response.json().catch(() => ({}));
                 clearUserCache();
                 if (updated.is_verified === false && updated.email) {
-                    const msg = 'Perfil atualizado! Enviamos um código de verificação para o seu novo e-mail.';
+                    const msg = 'Profile updated! We sent a verification code to your new email address.';
                     showFeedbackModal('successModal', 'successMessage', msg);
                     const modalEl = document.getElementById('successModal');
                     if (modalEl) {
@@ -59,20 +59,20 @@ document.addEventListener("DOMContentLoaded", async () => {
                         }, { once: true });
                     }
                 } else {
-                    showFeedbackModal('successModal', 'successMessage', 'Perfil atualizado com sucesso!');
+                    showFeedbackModal('successModal', 'successMessage', 'Profile updated successfully!');
                 }
             } else {
                 const errorData = await response.json().catch(() => ({}));
-                const mensagem = errorData.detail ? getErrorMessage(errorData) : "Erro ao atualizar perfil.";
+                const mensagem = errorData.detail ? getErrorMessage(errorData) : "Error updating profile.";
                 showFeedbackModal('errorModal', 'errorMessage', mensagem);
             }
         } catch (error) {
-            console.error('Erro na atualização de perfil:', error);
-            alert('Falha na comunicação com o servidor.');
+            console.error('Profile update error:', error);
+            alert('Failed to communicate with the server.');
         } finally {
             if (btnSalvar) {
                 btnSalvar.disabled = false;
-                btnSalvar.textContent = 'Salvar alterações';
+                btnSalvar.textContent = 'Save changes';
             }
         }
     });
@@ -101,7 +101,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             try {
                 btnAlterar.disabled = true;
-                btnAlterar.textContent = 'Enviando...';
+                btnAlterar.textContent = 'Uploading...';
 
                 const response = await fetch(`${apiBaseUrl}/${userId}/picture`, {
                     method: 'PATCH',
@@ -113,26 +113,26 @@ document.addEventListener("DOMContentLoaded", async () => {
                     window.location.reload();
                 } else {
                     const errorData = await response.json().catch(() => ({}));
-                    alert(errorData.detail ? getErrorMessage(errorData) : 'Erro ao enviar a imagem.');
+                    alert(errorData.detail ? getErrorMessage(errorData) : 'Error uploading image.');
                 }
             } catch (error) {
-                console.error('Erro:', error);
-                alert('Falha na conexão com o servidor.');
+                console.error('Error:', error);
+                alert('Server connection error.');
             } finally {
                 btnAlterar.disabled = false;
-                btnAlterar.textContent = 'Alterar foto';
+                btnAlterar.textContent = 'Change photo';
                 inputFicheiro.value = '';
             }
         });
 
         if (btnRemover) {
             btnRemover.addEventListener('click', async () => {
-                if (!confirm('Tem certeza de que deseja remover sua foto de perfil?')) return;
+                if (!confirm('Are you sure you want to remove your profile picture?')) return;
                 const token = getToken();
 
                 try {
                     btnRemover.disabled = true;
-                    btnRemover.textContent = 'Removendo...';
+                    btnRemover.textContent = 'Removing...';
 
                     const response = await fetch(`${apiBaseUrl}/${userId}/picture`, {
                         method: 'DELETE',
@@ -143,15 +143,15 @@ document.addEventListener("DOMContentLoaded", async () => {
                         window.location.reload();
                     } else {
                         const errorData = await response.json().catch(() => ({}));
-                        alert(errorData.detail ? getErrorMessage(errorData) : 'Erro ao remover a imagem.');
+                        alert(errorData.detail ? getErrorMessage(errorData) : 'Error removing image.');
                         btnRemover.disabled = false;
-                        btnRemover.textContent = 'Remover';
+                        btnRemover.textContent = 'Remove';
                     }
                 } catch (error) {
-                    console.error('Erro:', error);
-                    alert('Falha na conexão com o servidor.');
+                    console.error('Error:', error);
+                    alert('Server connection error.');
                     btnRemover.disabled = false;
-                    btnRemover.textContent = 'Remover';
+                    btnRemover.textContent = 'Remove';
                 }
             });
         }

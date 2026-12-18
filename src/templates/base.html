@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-bs-theme="dark">
+<html lang="en" data-bs-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}Dangon-dev{% endblock %}</title>
-  <meta name="description" content="Blog pessoal">
+  <meta name="description" content="Personal blog">
   <meta name="author" content="Daniel Gomes">
   <meta property="og:title" content="dangon.com">
   <meta property="og:type" content="website">
@@ -26,7 +26,7 @@
   <header class="navbar-wrapper">
     <div class="container navbar">
       <div class="logo-container">
-        <img src="{{ url_for('static', path='images/sua-foto.jpg') }}" alt="Perfil" class="header-profile-img">
+        <img src="{{ url_for('static', path='images/sua-foto.jpg') }}" alt="Profile" class="header-profile-img">
         <span> Danfergo.</span>
       </div>
 
@@ -35,12 +35,12 @@
         <a href="{{ url_for('home') }}#projects" class="nav-item">PROJECTS</a>
         <a href="{{ url_for('list_all_posts') }}" class="nav-item">POST</a>
 
-        <!-- Ocultos por padrão -->
+        <!-- Hidden by default -->
         <a id="open-modal-btn" href="{{ url_for('create_post_page') }}" class="nav-item nav-btn" style="display: none;">CREATE POST</a>
-        <a id="account-btn" href="{{ url_for('account_management_page') }}" class="nav-item nav-btn" style="display: none;">MINHA CONTA</a>
+        <a id="account-btn" href="{{ url_for('account_management_page') }}" class="nav-item nav-btn" style="display: none;">MY ACCOUNT</a>
         <button id="logout-btn" class="nav-item nav-btn" style="display: none;">LOGOUT</button>
 
-        <!-- Visível por padrão -->
+        <!-- Visible by default -->
         <button id="login-btn" type="button" class="nav-item nav-btn" data-bs-toggle="modal" data-bs-target="#loginModal">LOGIN</button>
       </nav>
     </div>
@@ -54,7 +54,7 @@
   <footer class="footer-wrapper">
     <div class="container footer-content">
       <div class="footer-left">
-        <span>Feito por Daniel Gomes</span>
+        <span>Made by Daniel Gomes</span>
       </div>
       <div class="footer-links">
         <a href="https://github.com/danfgomes" class="footer-link">GITHUB</a>
@@ -66,71 +66,71 @@
     </div>
   </footer>
 
-  <!-- Modal de Login -->
+  <!-- Login Modal -->
   <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content border-0 bg-transparent shadow-none">
         <div class="login-box mx-auto">
           <button type="button" class="close-btn" data-bs-dismiss="modal" aria-label="Close">&#10005;</button>
 
-          <h2 id="loginModalLabel">Entre para participar</h2>
+          <h2 id="loginModalLabel">Sign in to join</h2>
 
           <form id="loginForm">
             <div class="input-group">
-              <input id="email" name="username" type="email" placeholder="Seu e-mail" required>
+              <input id="email" name="username" type="email" placeholder="Your email" required>
             </div>
 
             <div class="input-group">
-              <input id="password" name="password" type="password" placeholder="Sua senha" required>
-              <button class="show-password" type="button">Mostrar</button>
+              <input id="password" name="password" type="password" placeholder="Your password" required>
+              <button class="show-password" type="button">Show</button>
             </div>
 
-            <a href="{{ url_for('forgot_password_page') }}" class="forgot-password">Esqueci minha senha</a>
+            <a href="{{ url_for('forgot_password_page') }}" class="forgot-password">Forgot my password</a>
 
             <button type="submit" class="submit-btn">
-              Entrar e comentar &rarr;
+              Sign in and comment &rarr;
             </button>
           </form>
 
           <a href="{{ url_for('create_account_page') }}" class="register-link">
-            Novo por aqui? <span>Criar uma conta</span>
+            New here? <span>Create an account</span>
           </a>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Modal de Sucesso -->
+  <!-- Success Modal -->
   <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content modal-bege">
         <div class="modal-header modal-bege-header border-0">
-          <h5 class="modal-title" id="successModalLabel">Sucesso</h5>
+          <h5 class="modal-title" id="successModalLabel">Success</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-          <p id="successMessage" class="fs-5 mb-0">Operação realizada com sucesso!</p>
+          <p id="successMessage" class="fs-5 mb-0">Operation completed successfully!</p>
         </div>
         <div class="modal-footer border-0">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Modal de Erro -->
+  <!-- Error Modal -->
   <div class="modal fade" id="errorModal" tabindex="-1" aria-labelledby="errorModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content modal-bege">
         <div class="modal-header modal-bege-header border-0">
-          <h5 class="modal-title" id="errorModalLabel">Erro</h5>
+          <h5 class="modal-title" id="errorModalLabel">Error</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-          <p id="errorMessage" class="fs-5 mb-0">Ocorreu um erro na operação.</p>
+          <p id="errorMessage" class="fs-5 mb-0">An error occurred during the operation.</p>
         </div>
         <div class="modal-footer border-0">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
         </div>
       </div>
     </div>

@@ -321,7 +321,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         autoResizeTextarea(titleInput);
         autoResizeTextarea(subtitleInput);
         if (draftStatusText) draftStatusText.textContent = 'Draft cleared';
-        showToast('Rascunho limpo.');
+        showToast('Draft cleared.');
     }
 
     // --- Stats & Slug ---
@@ -390,7 +390,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (!value) return;
 
         if (tags.length >= 5) {
-            showToast('Você pode adicionar no máximo 5 tags.', true);
+            showToast('You can add up to 5 tags.', true);
             return;
         }
 
@@ -424,11 +424,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     function handleCoverFile(file) {
         if (!file) return;
         if (!ALLOWED_IMAGE_TYPES.has(file.type)) {
-            showCoverError('Formato inválido. Use PNG, JPG ou WEBP.');
+            showCoverError('Invalid format. Use PNG, JPG, or WEBP.');
             return;
         }
         if (file.size > MAX_IMAGE_BYTES) {
-            showCoverError('A imagem ultrapassa o limite de 5 MB.');
+            showCoverError('The image exceeds the 5 MB limit.');
             return;
         }
 
@@ -634,7 +634,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (!editorEl || !linkUrlInput) return;
         const normalized = normalizeUrl(linkUrlInput.value);
         if (!normalized) {
-            showInlineError('Informe uma URL válida (ex.: https://exemplo.com).');
+            showInlineError('Enter a valid URL (e.g., https://example.com).');
             linkUrlInput.focus();
             return;
         }
@@ -723,7 +723,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const title = (titleInput?.value || '').trim() || 'Untitled article';
         const subtitle = (subtitleInput?.value || '').trim();
         const bodyHtml = editorEl ? getCleanEditorHtml(editorEl) : '';
-        const primaryCategory = tags.length > 0 ? tags.join(' · ') : 'Geral';
+        const primaryCategory = tags.length > 0 ? tags.join(' · ') : 'General';
 
         if (previewCategory) previewCategory.textContent = primaryCategory;
         if (previewReadTime) previewReadTime.textContent = readTimeLabel?.textContent || '1 min read';
@@ -778,14 +778,14 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         if (!title) {
             if (isPreviewMode) togglePreviewMode();
-            showInlineError('Informe um título para a publicação.');
+            showInlineError('Enter a title for the post.');
             titleInput?.focus();
             return;
         }
 
         if (!editorHtml) {
             if (isPreviewMode) togglePreviewMode();
-            showInlineError('Escreva o conteúdo do artigo antes de publicar.');
+            showInlineError('Write the article content before publishing.');
             editorEl?.focus();
             return;
         }
@@ -799,7 +799,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             finalHtml = `${p.outerHTML}${editorHtml}`;
         }
 
-        const category = (tags.length > 0 ? tags.join(', ') : 'Geral').slice(0, 50);
+        const category = (tags.length > 0 ? tags.join(', ') : 'General').slice(0, 50);
         const readingTime = Math.max(1, parseInt(readingTimeInput?.value || '1', 10) || 1);
 
         const formData = new FormData();
@@ -828,20 +828,20 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (response.ok) {
                 const created = await response.json().catch(() => null);
                 localStorage.removeItem(DRAFT_STORAGE_KEY);
-                showToast('Publicação criada com sucesso!');
+                showToast('Post published successfully!');
                 const destination = created && created.id ? `/posts/${created.id}` : '/posts';
                 setTimeout(() => {
                     window.location.href = destination;
                 }, 900);
             } else {
                 const errorData = await response.json().catch(() => ({}));
-                const message = errorData.detail ? getErrorMessage(errorData) : 'Erro ao publicar o artigo.';
+                const message = errorData.detail ? getErrorMessage(errorData) : 'Error publishing the article.';
                 showToast(message, true);
                 showInlineError(message);
             }
         } catch (error) {
-            console.error('Erro ao publicar:', error);
-            showToast('Falha na comunicação com o servidor.', true);
+            console.error('Error publishing:', error);
+            showToast('Failed to communicate with the server.', true);
         } finally {
             if (publishBtn) {
                 publishBtn.disabled = false;

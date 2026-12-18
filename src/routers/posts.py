@@ -49,7 +49,7 @@ async def create_post(
     if not sanitized_content:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
-            detail="O conteúdo da publicação não pode ficar vazio.",
+            detail="Post content cannot be empty.",
         )
 
     post_data = PostCreate(
@@ -76,7 +76,7 @@ async def create_post(
         except (UnidentifiedImageError, Image.DecompressionBombError):
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Arquivo inválido. Envie uma imagem válida.",
+                detail="Invalid file. Please upload a valid image.",
             )
 
     new_post = Post(
@@ -168,7 +168,7 @@ async def update_post(
         if not sanitized_content:
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
-                detail="O conteúdo da publicação não pode ficar vazio.",
+                detail="Post content cannot be empty.",
             )
         update_data["content"] = sanitized_content
     for key, value in update_data.items():

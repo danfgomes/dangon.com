@@ -12,27 +12,27 @@
     <div class="login-box">
         <a href="{{ url_for('home') }}" class="close-btn">&#10005;</a>
 
-        <h2>Entre para participar</h2>
+        <h2>Sign in to join</h2>
 
         <form action="/users/login" method="POST">
             <div class="input-group">
-                <input id="email" name="email" type="email" placeholder="Seu e-mail" required>
+                <input id="email" name="email" type="email" placeholder="Your email" required>
             </div>
 
             <div class="input-group">
-                <input id="password" name="password" type="password" placeholder="Sua senha" required>
-                <button class="show-password" type="button">Mostrar</button>
+                <input id="password" name="password" type="password" placeholder="Your password" required>
+                <button class="show-password" type="button">Show</button>
             </div>
 
-            <a href="#" class="forgot-password">Esqueci minha senha</a>
+            <a href="#" class="forgot-password">Forgot my password</a>
 
             <button type="submit" class="submit-btn">
-                Entrar e comentar &rarr;
+                Sign in and comment &rarr;
             </button>
         </form>
 
         <a href="{{url_for('create_account_page')}}" class="register-link">
-            Novo por aqui? <span>Criar uma conta</span>
+            New here? <span>Create an account</span>
         </a>
     </div>
 </section>

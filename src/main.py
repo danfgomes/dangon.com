@@ -83,7 +83,7 @@ async def http_exception_handler(request: Request, exc: StarletteHTTPException):
     detail = (
         exc.detail
         if isinstance(exc.detail, str)
-        else "Não foi possível concluir essa solicitação."
+        else "Could not complete this request."
     )
     return render_error_page(request, exc.status_code, detail)
 
@@ -98,7 +98,7 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
     return render_error_page(
         request,
         422,
-        "Os dados enviados estão incompletos ou inválidos. Verifique e tente novamente.",
+        "The submitted data is incomplete or invalid. Please check and try again.",
     )
 
 
@@ -112,5 +112,5 @@ async def generic_exception_handler(request: Request, exc: Exception):
     return render_error_page(
         request,
         500,
-        "Aconteceu um erro inesperado. Tente novamente em instantes.",
+        "An unexpected error occurred. Please try again shortly.",
     )

@@ -31,16 +31,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 window.location.href = `/verify-email?email=${encodeURIComponent(registeredEmail)}&sent=1`;
             } else {
                 const errorData = await response.json().catch(() => ({}));
-                const mensagem = errorData.detail ? getErrorMessage(errorData) : "Erro ao cadastrar usuário.";
+                const mensagem = errorData.detail ? getErrorMessage(errorData) : "Error registering user.";
                 if (document.getElementById('errorModal')) {
                     showFeedbackModal('errorModal', 'errorMessage', mensagem);
                 } else {
-                    alert('Erro ao cadastrar: ' + mensagem);
+                    alert('Registration error: ' + mensagem);
                 }
             }
         } catch (error) {
-            console.error("Erro fatal na requisição de cadastro:", error);
-            alert('Falha na comunicação com o servidor.');
+            console.error("Fatal registration request error:", error);
+            alert('Failed to communicate with the server.');
         } finally {
             if (submitBtn) submitBtn.disabled = false;
         }

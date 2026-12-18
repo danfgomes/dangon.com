@@ -96,15 +96,15 @@ document.addEventListener("DOMContentLoaded", async () => {
                     await updateUI();
                 } else {
                     const errorData = await response.json().catch(() => ({}));
-                    let mensagem = errorData.detail ? getErrorMessage(errorData) : "Credenciais inválidas.";
+                    let mensagem = errorData.detail ? getErrorMessage(errorData) : "Invalid credentials.";
                     if (response.status === 403) {
-                        mensagem = "Seu e-mail ainda não foi confirmado. Acesse /verify-email para digitar o código de 6 dígitos ou solicitar um novo envio.";
+                        mensagem = "Your email has not been verified yet. Visit /verify-email to enter the 6-digit code or request a new one.";
                     }
                     showFeedbackModal('errorModal', 'errorMessage', mensagem);
                 }
             } catch (error) {
-                console.error("Erro na requisição de login:", error);
-                showFeedbackModal('errorModal', 'errorMessage', 'Erro de comunicação com o servidor.');
+                console.error("Login request error:", error);
+                showFeedbackModal('errorModal', 'errorMessage', 'Failed to communicate with the server.');
             }
         });
     }

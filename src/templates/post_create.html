@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,7 +14,7 @@
   <!-- Barra Superior -->
   <header class="editor-topbar">
     <div class="editor-topbar__inner">
-      <a href="{{ url_for('home') }}" class="editor-brand" title="Voltar para a home">
+      <a href="{{ url_for('home') }}" class="editor-brand" title="Back to home">
         <img src="{{ url_for('static', path='images/sua-foto.jpg') }}" alt="Danfergo." class="editor-brand__avatar">
         <span class="editor-brand__name">Danfergo.</span>
       </a>
@@ -41,7 +41,7 @@
   <main class="editor-shell">
     <div class="editor-workspace">
       <!-- Coluna Esquerda: Editor / Preview -->
-      <section class="editor-column" aria-label="Editor do artigo">
+      <section class="editor-column" aria-label="Article editor">
         <div id="editorPane">
           <div class="editor-eyebrow">
             <span class="editor-eyebrow__line" aria-hidden="true"></span>
@@ -69,35 +69,35 @@
           ></textarea>
 
           <!-- Barra de Formatação -->
-          <div class="editor-toolbar" role="toolbar" aria-label="Formatação do texto">
-            <button type="button" class="tool-btn tool-btn--serif" data-cmd="bold" title="Negrito (Ctrl+B)" aria-label="Negrito" aria-pressed="false">
+          <div class="editor-toolbar" role="toolbar" aria-label="Text formatting">
+            <button type="button" class="tool-btn tool-btn--serif" data-cmd="bold" title="Bold (Ctrl+B)" aria-label="Bold" aria-pressed="false">
               <strong>B</strong>
             </button>
-            <button type="button" class="tool-btn tool-btn--serif" data-cmd="italic" title="Itálico (Ctrl+I)" aria-label="Itálico" aria-pressed="false">
+            <button type="button" class="tool-btn tool-btn--serif" data-cmd="italic" title="Italic (Ctrl+I)" aria-label="Italic" aria-pressed="false">
               <em>I</em>
             </button>
-            <button type="button" class="tool-btn tool-btn--serif" data-cmd="underline" title="Sublinhado (Ctrl+U)" aria-label="Sublinhado" aria-pressed="false">
+            <button type="button" class="tool-btn tool-btn--serif" data-cmd="underline" title="Underline (Ctrl+U)" aria-label="Underline" aria-pressed="false">
               <u>U</u>
             </button>
 
             <span class="toolbar-sep" aria-hidden="true"></span>
 
-            <button type="button" class="tool-btn tool-btn--heading" data-cmd="h2" title="Título H2" aria-label="Título H2" aria-pressed="false">
+            <button type="button" class="tool-btn tool-btn--heading" data-cmd="h2" title="Heading 2" aria-label="Heading 2" aria-pressed="false">
               H2
             </button>
-            <button type="button" class="tool-btn tool-btn--heading" data-cmd="h3" title="Subtítulo H3" aria-label="Subtítulo H3" aria-pressed="false">
+            <button type="button" class="tool-btn tool-btn--heading" data-cmd="h3" title="Heading 3" aria-label="Heading 3" aria-pressed="false">
               H3
             </button>
 
             <span class="toolbar-sep" aria-hidden="true"></span>
 
-            <button type="button" class="tool-btn" data-cmd="blockquote" title="Citação" aria-label="Citação" aria-pressed="false">
+            <button type="button" class="tool-btn" data-cmd="blockquote" title="Quote" aria-label="Quote" aria-pressed="false">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M9.5 11.2c.6.4 1 1.1 1 2 0 1.6-1.2 2.8-2.8 2.8-1.8 0-3.2-1.4-3.2-3.5 0-3.1 2-5.4 4.8-6.4l.7 1.4c-1.7.7-2.8 1.9-3 3.4.5-.2 1.6-.2 2.5.3zm9 0c.6.4 1 1.1 1 2 0 1.6-1.2 2.8-2.8 2.8-1.8 0-3.2-1.4-3.2-3.5 0-3.1 2-5.4 4.8-6.4l.7 1.4c-1.7.7-2.8 1.9-3 3.4.5-.2 1.6-.2 2.5.3z"/>
               </svg>
             </button>
 
-            <button type="button" class="tool-btn" data-cmd="codeblock" title="Bloco de código (Ctrl+Shift+C)" aria-label="Bloco de código" aria-pressed="false">
+            <button type="button" class="tool-btn" data-cmd="codeblock" title="Code block (Ctrl+Shift+C)" aria-label="Code block" aria-pressed="false">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="8 7 3 12 8 17"></polyline>
                 <polyline points="16 7 21 12 16 17"></polyline>
@@ -107,14 +107,14 @@
 
             <span class="toolbar-sep" aria-hidden="true"></span>
 
-            <button type="button" class="tool-btn" data-cmd="link" id="linkToolBtn" title="Inserir link (Ctrl+K)" aria-label="Inserir link" aria-pressed="false">
+            <button type="button" class="tool-btn" data-cmd="link" id="linkToolBtn" title="Insert link (Ctrl+K)" aria-label="Insert link" aria-pressed="false">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
                 <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
               </svg>
             </button>
 
-            <button type="button" class="tool-btn" data-cmd="image" title="Anexar imagem de capa" aria-label="Anexar imagem de capa">
+            <button type="button" class="tool-btn" data-cmd="image" title="Attach cover image" aria-label="Attach cover image">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="3" y="4" width="18" height="16" rx="2"></rect>
                 <circle cx="8.5" cy="9.5" r="1.4"></circle>
@@ -130,7 +130,7 @@
               id="linkUrlInput"
               class="link-bar__input"
               placeholder="https://example.com"
-              aria-label="URL do link"
+              aria-label="Link URL"
             >
             <button type="button" id="applyLinkBtn" class="link-bar__btn link-bar__btn--primary">Apply</button>
             <button type="button" id="removeLinkBtn" class="link-bar__btn link-bar__btn--danger" hidden>Remove</button>
@@ -144,7 +144,7 @@
             contenteditable="true"
             role="textbox"
             aria-multiline="true"
-            aria-label="Conteúdo do artigo"
+            aria-label="Article content"
             data-placeholder="Start writing your story..."
           ></div>
 
@@ -174,7 +174,7 @@
       </section>
 
       <!-- Coluna Direita: Post Settings -->
-      <aside class="settings-sidebar" aria-label="Configurações da postagem">
+      <aside class="settings-sidebar" aria-label="Post settings">
         <h2 class="settings-heading">Post settings</h2>
 
         <!-- Cover Image -->

@@ -1,7 +1,7 @@
 
 {% extends "base.html" %}
 
-{% block title %}Minha Conta | Lumi{% endblock %}
+{% block title %}Create Account | Dangon-dev{% endblock %}
 
 {% block styles %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +15,7 @@
         <div class="page-container">
 
             <main class="register-grid" data-node-id="1:0">
-                <section class="register-copy" aria-label="Introdução">
+                <section class="register-copy" aria-label="Introduction">
                     <p class="eyebrow">Your new beginning</p>
                     <h1>It's not always a <br>Hello World</h1>
                     <p class="copy-description">
@@ -28,13 +28,13 @@
                             <span class="avatar avatar-two"></span>
                             <span class="avatar avatar-three"></span>
                         </div>
-                        <p>Junte-se à nossa comunidade.</p>
+                        <p>Join our community.</p>
                     </div>
                 </section>
 
-                <section class="register-card" aria-label="Formulário de criação de conta">
+                <section class="register-card" aria-label="Account registration form">
                     <header class="card-header">
-                        <h2>Criar sua conta</h2>
+                        <h2>Create your account</h2>
                     </header>
 
 
@@ -42,44 +42,44 @@
 
                         <div class="field-grid">
                             <label class="field">
-                                <span>Nome</span>
-                                <input type="text" name="username" placeholder="Seu nome" required>
+                                <span>Name</span>
+                                <input type="text" name="username" placeholder="Your name" required>
                             </label>
 
                         </div>
 
                         <label class="field">
-                            <span>E-mail</span>
-                            <input type="email" name="email" placeholder="voce@exemplo.com" required>
+                            <span>Email</span>
+                            <input type="email" name="email" placeholder="you@example.com" required>
                         </label>
 
                         <label class="field">
-                            <span>Senha</span>
-                            <input type="password" name="password" placeholder="Crie uma senha segura" required>
-                            <small>Use pelo menos 8 caracteres.</small>
+                            <span>Password</span>
+                            <input type="password" name="password" placeholder="Create a strong password" required>
+                            <small>Use at least 8 characters.</small>
                         </label>
 
                         <label class="terms-row">
                             <input type="checkbox" name="terms" checked required>
                             <span>
-                                Li e aceito os
-                                <a href="#">Termos de uso</a>
-                                e a
-                                <a href="#">Política de privacidade</a>.
+                                I have read and agree to the
+                                <a href="#">Terms of Use</a>
+                                and
+                                <a href="#">Privacy Policy</a>.
                             </span>
                         </label>
 
                         <button type="submit" class="create-button">
-                            <span>Criar conta</span>
+                            <span>Create account</span>
                         </button>
                     </form>
 
                     <div class="card-footer-main">
-                        <p>Já possui uma conta?</p>
-                        <a href="/?login=true">Entrar</a>
+                        <p>Already have an account?</p>
+                        <a href="/?login=true">Sign in</a>
                     </div>
 
-                    <a href="{{ url_for('forgot_password_page') }}" class="forgot-link">Esqueci minha senha</a>
+                    <a href="{{ url_for('forgot_password_page') }}" class="forgot-link">Forgot my password</a>
                 </section>
 
         </div>

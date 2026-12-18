@@ -6,13 +6,13 @@
 
 {% block content %}
 <article class="post-container">
-    <a href="{{ url_for('list_all_posts') }}" class="back-link">← VOLTAR AO ARQUIVO</a>
+    <a href="{{ url_for('list_all_posts') }}" class="back-link">← BACK TO ARCHIVE</a>
 
     <header class="post-header">
 
         <span class="post-meta">
-            {{ post.reading_time_min if post.reading_time_min else 5 }} MIN DE LEITURA ·
-            {{ post.date_posted.strftime('%d/%m/%Y') if post.date_posted else 'DATA NÃO INFORMADA' }}
+            {{ post.reading_time_min if post.reading_time_min else 5 }} MIN READ ·
+            {{ post.date_posted.strftime('%b %d, %Y') if post.date_posted else 'DATE UNKNOWN' }}
         </span>
 
         <div class="title-container">
@@ -24,7 +24,7 @@
                     style="display: none;"
                     data-post-id="{{ post.id }}"
                     data-author-id="{{ post.author_id }}"
-                    title="Excluir Publicação">
+                    title="Delete Post">
                 &times;
             </button>
         </div>
@@ -55,16 +55,16 @@
     <section class="comment-section" id="comment-section" data-post-id="{{ post.id }}">
         <div class="comment-header">
             <div class="comment-header-left">
-                <h3>Comentários</h3>
+                <h3>Comments</h3>
                 <span id="comments-count" class="comments-count">0</span>
             </div>
-            <span class="community-label">COMUNIDADE</span>
+            <span class="community-label">COMMUNITY</span>
         </div>
 
         <div id="comment-login-prompt" class="comment-login-prompt">
-            <p>Apenas usuários logados podem deixar comentários nesta publicação.</p>
+            <p>Only signed-in users can leave comments on this post.</p>
             <button type="button" class="btn-submit" data-bs-toggle="modal" data-bs-target="#loginModal">
-                ENTRAR PARA COMENTAR
+                SIGN IN TO COMMENT
             </button>
         </div>
 
@@ -74,19 +74,19 @@
                 name="content"
                 rows="3"
                 maxlength="2000"
-                placeholder="Compartilhe uma ideia sobre este artigo..."
+                placeholder="Share your thoughts on this article..."
                 class="comment-input"
                 required
             ></textarea>
             <div class="comment-footer">
-                <span id="comment-char-count" class="comment-notice">0 / 2000 caracteres</span>
-                <button type="submit" id="comment-submit-btn" class="btn-submit">ENVIAR →</button>
+                <span id="comment-char-count" class="comment-notice">0 / 2000 characters</span>
+                <button type="submit" id="comment-submit-btn" class="btn-submit">SEND →</button>
             </div>
             <p id="comment-feedback" class="comment-feedback" aria-live="polite"></p>
         </form>
 
         <div id="comments-list" class="comments-list">
-            <p class="comments-empty">Carregando comentários...</p>
+            <p class="comments-empty">Loading comments...</p>
         </div>
     </section>
 </article>

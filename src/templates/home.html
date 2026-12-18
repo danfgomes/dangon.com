@@ -17,7 +17,7 @@
     </p>
 
     <div class="social-links-area">
-      <span class="social-label">REDES SOCIAIS:</span>
+      <span class="social-label">SOCIAL MEDIA:</span>
       <a href="https://www.linkedin.com/in/danielfergo/" class="social-link">@LINKEDIN</a>
       <a href="https://github.com/danfgomes" class="social-link">@GITHUB</a>
     </div>
@@ -26,7 +26,7 @@
   </div>
 
   <div class="hero-image-wrapper">
-    <img src="{{ url_for('static', path='images/daniuser.png') }}" alt="Foto de perfil" class="hero-image">
+    <img src="{{ url_for('static', path='images/daniuser.png') }}" alt="Profile photo" class="hero-image">
   </div>
 </section>
 
@@ -35,13 +35,13 @@
 <section id="post" class="articles-section">
   <div class="articles-header">
     <span class="section-badge">Latest articles!</span>
-    <span class="articles-count">{{ total_posts }} publicações</span>
+    <span class="articles-count">{{ total_posts }} {{ 'post' if total_posts == 1 else 'posts' }}</span>
   </div>
 
   <div class="articles-list">
     {% for post in posts %}
       <article class="article-item">
-        <span class="article-category">{{ post.category if post.category else 'Geral' }}</span>
+        <span class="article-category">{{ post.category if post.category else 'General' }}</span>
         <h2 class="article-title">
           <a href="{{ url_for('post_detail', post_id=post.id) }}">
             {{ post.title }}
@@ -55,7 +55,7 @@
   </div>
 
   <div class="view-all-container" style="margin-top: 2rem;">
-      <a href="{{url_for('list_all_posts')}}" class="view-all-link" style="color: black; text-decoration: none; background: none; border: none; padding: 0; cursor: pointer;">view ALL</a>
+      <a href="{{url_for('list_all_posts')}}" class="view-all-link" style="color: black; text-decoration: none; background: none; border: none; padding: 0; cursor: pointer;">VIEW ALL</a>
   </div>
 </section>
 
@@ -71,16 +71,16 @@
       <span class="project-title"><a href="https://github.com/danfgomes/InvestNote">INVESNOTE</a></span>
     </div>
     <div class="project-card">
-      <span class="project-title"><a href="https://github.com/danfgomes/InvestNote">INVESNOTE</a></span>
+      <span class="project-title"><a href="https://github.com/danfgomes/dangon.com">DANGONBLOG</a></span>
     </div>
     <div class="project-card-partial">
-      <span class="project-title"><a href="https://github.com/danfgomes/InvestNote">INVESNOTE</a></span>
+      <span class="project-title"><a href="https://lnkd.in/p/dYUw3Tiw">GERAÇÃO CALDEIRA 25</a></span>
     </div>
     <div class="project-card">
       <span class="project-title"><a href="https://github.com/danfgomes/InvestNote">INVESNOTE</a></span>
     </div>
     <div class="project-card-partial">
-      <span class="project-title"><a href="https://github.com/danfgomes/InvestNote">INVESNOTE</a></span>
+      <span class="project-title"><a href="https://github.com/danfgomes/InvestNote"></a></span>
     </div>
   </div>
 </section>

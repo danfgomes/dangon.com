@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const basePostUrlTemplate = loadMoreBtn.dataset.postUrlTemplate || '/posts/PLACEHOLDER_ID';
 
     function createPostHTML(post) {
-        const category = post.category ? escapeHtml(post.category) : 'Geral';
+        const category = post.category ? escapeHtml(post.category) : 'General';
         const readingTime = post.reading_time_min ? escapeHtml(String(post.reading_time_min)) : '5';
         const postUrl = basePostUrlTemplate.replace('PLACEHOLDER_ID', post.id);
 
@@ -32,7 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     async function loadMorePosts() {
         loadMoreBtn.disabled = true;
-        loadMoreBtn.textContent = 'Carregando...';
+        loadMoreBtn.textContent = 'Loading...';
 
         const currentOffset = document.querySelectorAll('.post-card').length;
 
@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const response = await fetch(`/api/posts/?skip=${currentOffset}&limit=${limit}`);
 
             if (!response.ok) {
-                throw new Error('Falha ao buscar posts');
+                throw new Error('Failed to fetch posts');
             }
 
             const data = await response.json();
@@ -55,15 +55,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 loadMoreBtn.style.display = 'none';
             }
         } catch (error) {
-            console.error('Erro ao carregar posts:', error);
-            loadMoreBtn.textContent = 'Erro - Tente novamente';
+            console.error('Error loading posts:', error);
+            loadMoreBtn.textContent = 'Error - Try again';
             loadMoreBtn.disabled = false;
             return;
         }
 
         if (hasMore) {
             loadMoreBtn.disabled = false;
-            loadMoreBtn.textContent = 'Carregar mais posts';
+            loadMoreBtn.textContent = 'Load more posts';
         }
     }
 

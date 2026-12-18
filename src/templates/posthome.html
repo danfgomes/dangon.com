@@ -9,9 +9,9 @@
     <header class="posts-hero">
         <div class="posts-hero__media">
             <div class="media-frame">
-                <img src="{{ url_for('static', path='images/postgam.jpg') }}" alt="Imagem do autor" class="hero-photo">
+                <img src="{{ url_for('static', path='images/postgam.jpg') }}" alt="Author photo" class="hero-photo">
             </div>
-            <div class="media-caption">Cherish te small moments</div>
+            <div class="media-caption">Cherish the small moments</div>
         </div>
     </header>
 
@@ -19,7 +19,7 @@
         {% for post in posts %}
         <article class="post-card">
             <div class="post-card__body">
-                <span class="article-category">{{ post.category if post.category else 'Geral' }}</span>
+                <span class="article-category">{{ post.category if post.category else 'General' }}</span>
                 <h2>
                     <a href="{{ url_for('post_detail', post_id=post.id) }}">
                         {{ post.title }}
@@ -29,7 +29,7 @@
             </div>
         </article>
         {% else %}
-        <p style="color: red; text-align: center;">Nenhum post retornado do banco de dados.</p>
+        <p style="color: red; text-align: center;">No posts available yet.</p>
         {% endfor %}
     </div>
 
@@ -41,7 +41,7 @@
             data-has-more="{{ 'true' if has_more else 'false' }}"
             data-post-url-template="{{ url_for('post_detail', post_id='PLACEHOLDER_ID') }}"
             style="background: none; border: none; color: black; padding: 0; cursor: pointer;">
-            Carregar mais posts
+            Load more posts
         </button>
     </div>
     {% endif %}

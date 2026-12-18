@@ -17,13 +17,13 @@ form.addEventListener("submit", async (e) => {
 
     if (newPassword !== confirmPassword) {
         feedback.style.color = "#dc3545";
-        feedback.textContent = "A nova senha e a confirmação não coincidem.";
+        feedback.textContent = "The new password and confirmation do not match.";
         return;
     }
 
     submitBtn.disabled = true;
     const originalText = submitBtn.textContent;
-    submitBtn.textContent = "Atualizando...";
+    submitBtn.textContent = "Updating...";
 
     try {
         const token = localStorage.getItem("access_token");
@@ -48,16 +48,16 @@ form.addEventListener("submit", async (e) => {
 
         if (!response.ok) {
             feedback.style.color = "#dc3545";
-            feedback.textContent = data.detail || "Não foi possível atualizar a senha.";
+            feedback.textContent = data.detail || "Could not update password.";
             return;
         }
 
         feedback.style.color = "#198754";
-        feedback.textContent = "Senha atualizada com sucesso!";
+        feedback.textContent = "Password updated successfully!";
         form.reset();
     } catch (error) {
         feedback.style.color = "#dc3545";
-        feedback.textContent = "Erro de conexão com o servidor.";
+        feedback.textContent = "Server connection error.";
     } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = originalText;

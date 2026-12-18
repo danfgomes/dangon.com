@@ -20,8 +20,8 @@ const justSent = urlParams.get("sent") === "1";
 function showVerifiedSuccess() {
     statusMessage.style.display = "block";
     statusMessage.classList.remove("error");
-    statusMessage.textContent = "E-mail confirmado com sucesso! Sua conta está ativa e você já pode entrar.";
-    descriptionEl.textContent = "Tudo certo! Seu endereço de e-mail foi validado e sua conta foi criada.";
+    statusMessage.textContent = "Email verified successfully! Your account is active and you can now sign in.";
+    descriptionEl.textContent = "All set! Your email address has been verified and your account has been created.";
     goToLoginBtn.style.display = "flex";
     verifyCodeForm.style.display = "none";
     resendSection.style.display = "none";
@@ -32,7 +32,7 @@ async function verifyToken(verificationToken) {
     resendSection.style.display = "none";
     statusMessage.style.display = "block";
     statusMessage.classList.remove("error");
-    statusMessage.textContent = "Verificando seu e-mail...";
+    statusMessage.textContent = "Verifying your email...";
 
     try {
         const response = await fetch("/api/users/verify-email", {
@@ -49,14 +49,14 @@ async function verifyToken(verificationToken) {
             showVerifiedSuccess();
         } else {
             statusMessage.classList.add("error");
-            statusMessage.textContent = data.detail || "Link de verificação inválido ou expirado.";
-            descriptionEl.textContent = "Não foi possível confirmar pelo link. Você pode digitar o código de 6 dígitos ou solicitar um novo envio.";
+            statusMessage.textContent = data.detail || "Invalid or expired verification link.";
+            descriptionEl.textContent = "Could not verify using the link. You can enter the 6-digit code or request a new one.";
             verifyCodeForm.style.display = "block";
             resendSection.style.display = "block";
         }
     } catch (error) {
         statusMessage.classList.add("error");
-        statusMessage.textContent = "Erro de conexão com o servidor. Tente novamente.";
+        statusMessage.textContent = "Server connection error. Please try again.";
         verifyCodeForm.style.display = "block";
         resendSection.style.display = "block";
     }
@@ -71,7 +71,7 @@ if (token) {
 } else if (justSent && emailParam) {
     statusMessage.style.display = "block";
     statusMessage.classList.remove("error");
-    statusMessage.textContent = `Enviamos um código de 6 dígitos e um link de confirmação para ${emailParam}.`;
+    statusMessage.textContent = `We sent a 6-digit code and a confirmation link to ${emailParam}.`;
     if (verifyCodeInput) verifyCodeInput.focus();
 }
 
@@ -92,20 +92,20 @@ if (verifyCodeForm) {
 
         if (!email) {
             codeFeedback.classList.add("error");
-            codeFeedback.textContent = "Informe o seu e-mail.";
+            codeFeedback.textContent = "Please enter your email address.";
             return;
         }
 
         if (!/^\d{6}$/.test(code)) {
             codeFeedback.classList.add("error");
-            codeFeedback.textContent = "Digite os 6 dígitos do código enviado para o seu e-mail.";
+            codeFeedback.textContent = "Enter the 6-digit code sent to your email.";
             return;
         }
 
         verifyCodeBtn.disabled = true;
         const span = verifyCodeBtn.querySelector("span");
         const originalText = span.textContent;
-        span.textContent = "VERIFICANDO...";
+        span.textContent = "VERIFYING...";
 
         try {
             const response = await fetch("/api/users/verify-email", {
@@ -122,11 +122,11 @@ if (verifyCodeForm) {
                 showVerifiedSuccess();
             } else {
                 codeFeedback.classList.add("error");
-                codeFeedback.textContent = data.detail || "Código inválido ou expirado.";
+                codeFeedback.textContent = data.detail || "Invalid or expired code.";
             }
         } catch (error) {
             codeFeedback.classList.add("error");
-            codeFeedback.textContent = "Erro de conexão com o servidor. Tente novamente.";
+            codeFeedback.textContent = "Server connection error. Please try again.";
         } finally {
             verifyCodeBtn.disabled = false;
             span.textContent = originalText;
@@ -142,14 +142,14 @@ if (resendCodeBtn) {
 
         if (!email) {
             resendFeedback.classList.add("error");
-            resendFeedback.textContent = "Informe seu e-mail acima para reenviar o código.";
+            resendFeedback.textContent = "Enter your email above to resend the code.";
             verifyEmailInput.focus();
             return;
         }
 
         resendCodeBtn.disabled = true;
         const originalText = resendCodeBtn.textContent;
-        resendCodeBtn.textContent = "ENVIANDO...";
+        resendCodeBtn.textContent = "SENDING...";
 
         try {
             const response = await fetch("/api/users/resend-verification", {
@@ -161,7 +161,7 @@ if (resendCodeBtn) {
             });
 
             if (response.ok) {
-                resendFeedback.textContent = "Se houver um cadastro pendente para este e-mail, enviamos um novo código e link de confirmação.";
+                resendFeedback.textContent = "If there is a pending registration for this email, we have sent a new verification code and confirmation link.";
                 if (verifyCodeInput) {
                     verifyCodeInput.value = "";
                     verifyCodeInput.focus();
@@ -169,11 +169,11 @@ if (resendCodeBtn) {
             } else {
                 const data = await response.json().catch(() => ({}));
                 resendFeedback.classList.add("error");
-                resendFeedback.textContent = data.detail || "Não foi possível reenviar o código.";
+                resendFeedback.textContent = data.detail || "Could not resend the code.";
             }
         } catch (error) {
             resendFeedback.classList.add("error");
-            resendFeedback.textContent = "Erro de conexão com o servidor. Tente novamente.";
+            resendFeedback.textContent = "Server connection error. Please try again.";
         } finally {
             resendCodeBtn.disabled = false;
             resendCodeBtn.textContent = originalText;

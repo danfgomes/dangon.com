@@ -776,7 +776,8 @@ async def update_user(
     except IntegrityError:
         await db.rollback()
         raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT, detail="Dado inoperante!"
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Email or username already registered",
         )
 
     await db.refresh(current_user)

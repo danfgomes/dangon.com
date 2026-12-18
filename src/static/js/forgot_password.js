@@ -11,7 +11,7 @@ form.addEventListener("submit", async (e) => {
 
     submitBtn.disabled = true;
     const originalText = submitBtn.querySelector("span").textContent;
-    submitBtn.querySelector("span").textContent = "ENVIANDO...";
+    submitBtn.querySelector("span").textContent = "SENDING...";
     feedback.textContent = "";
     feedback.classList.remove("error");
 
@@ -28,15 +28,15 @@ form.addEventListener("submit", async (e) => {
 
         if (!response.ok) {
             feedback.classList.add("error");
-            feedback.textContent = data.detail || "Não foi possível processar a solicitação.";
+            feedback.textContent = data.detail || "Could not process the request.";
             return;
         }
 
-        feedback.textContent = "Se uma conta existir com este e-mail, você receberá as instruções para redefinir sua senha em instantes.";
+        feedback.textContent = "If an account exists with this email, you will receive instructions to reset your password shortly.";
         form.reset();
     } catch (error) {
         feedback.classList.add("error");
-        feedback.textContent = "Erro de conexão com o servidor. Tente novamente.";
+        feedback.textContent = "Server connection error. Please try again.";
     } finally {
         submitBtn.disabled = false;
         submitBtn.querySelector("span").textContent = originalText;

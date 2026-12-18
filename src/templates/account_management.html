@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Minha Conta | Lumi{% endblock %}
+{% block title %}My Account | Dangon-dev{% endblock %}
 
 {% block styles %}
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,30 +14,30 @@
 
         <div class="account-container">
             <div class="account-main-layout">
-                <section class="account-settings-nav" aria-label="Configurações">
+                <section class="account-settings-nav" aria-label="Settings">
 
 
                     <div class="settings-tabs">
                         <a href="{{ url_for('account_management_page') }}" class="tab-btn active" aria-current="page">
 
-                            Perfil
+                            Profile
                         </a>
 
                         <a href="{{ url_for('account_password_page') }}" class="tab-btn">
-                            Segurança
+                            Security
                         </a>
                     </div>
                 </section>
 
-                <section class="account-content" aria-label="Gerenciamento de conta">
-                    <p class="section-kicker">Minha conta</p>
-                    <h1>Gerencie seu perfil</h1>
-                    <p class="section-description">Mantenha suas informações pessoais e preferências de segurança sempre atualizadas.</p>
+                <section class="account-content" aria-label="Account management">
+                    <p class="section-kicker">My account</p>
+                    <h1>Manage your profile</h1>
+                    <p class="section-description">Keep your personal information and security preferences up to date.</p>
 
                     <section class="card-section">
                         <header class="card-header">
-                            <h2>Informações pessoais</h2>
-                            <p>Escolha como você aparece na plataforma.</p>
+                            <h2>Personal information</h2>
+                            <p>Choose how you appear on the platform.</p>
                         </header>
 
                         <div class="photo-line" id="photo-line-container">
@@ -57,24 +57,24 @@
 
                             <div class="photo-copy">
                                 <input type="file" id="avatar-upload" style="display: none;" accept="image/jpeg, image/png, image/webp">
-                                <button type="button" class="soft-btn" id="btn-alterar-foto">Alterar foto</button>
-                                <button type="button" class="soft-btn" id="btn-remover-foto" style="display: none; color: #dc3545; border-color: #dc3545;">Remover</button>
-                                <small>JPG, PNG ou WebP. Tamanho máximo de 5 MB.</small>
+                                <button type="button" class="soft-btn" id="btn-alterar-foto">Change photo</button>
+                                <button type="button" class="soft-btn" id="btn-remover-foto" style="display: none; color: #dc3545; border-color: #dc3545;">Remove</button>
+                                <small>JPG, PNG, or WebP. Max size 5 MB.</small>
                             </div>
                         </div>
                         <form id="updateProfileForm" class="profile-form">
                             <label class="field">
-                                <span>Nome completo</span>
+                                <span>Full name</span>
                                 <input type="text" id="full_name" name="full_name" required>
                             </label>
 
                             <label class="field">
-                                <span>E-mail</span>
+                                <span>Email</span>
                                 <input type="email" id="email" name="email" required>
                             </label>
 
                             <div class="actions-end">
-                                <button type="submit" class="dark-btn">Salvar alterações</button>
+                                <button type="submit" class="dark-btn">Save changes</button>
                             </div>
                         </form>
                     </section>

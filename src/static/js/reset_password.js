@@ -9,7 +9,7 @@ const token = urlParams.get("token");
 
 if (!token) {
     feedback.classList.add("error");
-    feedback.textContent = "Token de recuperação ausente ou inválido. Solicite um novo link.";
+    feedback.textContent = "Missing or invalid recovery token. Please request a new link.";
     submitBtn.disabled = true;
 }
 
@@ -21,13 +21,13 @@ form.addEventListener("submit", async (e) => {
 
     if (newPassword !== confirmPassword) {
         feedback.classList.add("error");
-        feedback.textContent = "As senhas não coincidem.";
+        feedback.textContent = "Passwords do not match.";
         return;
     }
 
     submitBtn.disabled = true;
     const originalText = submitBtn.querySelector("span").textContent;
-    submitBtn.querySelector("span").textContent = "SALVANDO...";
+    submitBtn.querySelector("span").textContent = "SAVING...";
     feedback.textContent = "";
     feedback.classList.remove("error");
 
@@ -47,11 +47,11 @@ form.addEventListener("submit", async (e) => {
 
         if (!response.ok) {
             feedback.classList.add("error");
-            feedback.textContent = data.detail || "Token inválido ou expirado.";
+            feedback.textContent = data.detail || "Invalid or expired token.";
             return;
         }
 
-        feedback.textContent = "Senha redefinida com sucesso! Redirecionando...";
+        feedback.textContent = "Password reset successfully! Redirecting...";
         form.reset();
 
         setTimeout(() => {
@@ -59,7 +59,7 @@ form.addEventListener("submit", async (e) => {
         }, 2000);
     } catch (error) {
         feedback.classList.add("error");
-        feedback.textContent = "Erro de conexão com o servidor. Tente novamente.";
+        feedback.textContent = "Server connection error. Please try again.";
     } finally {
         submitBtn.disabled = false;
         submitBtn.querySelector("span").textContent = originalText;
