@@ -141,15 +141,22 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.88rem;
   line-height: 1.7;
-  overflow-x: auto;
+  max-width: 100%;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  overflow-x: auto;
 }
 
 .post-body pre code {
   font-family: inherit;
+  font-size: inherit;
   background: transparent;
   padding: 0;
   color: inherit;
+  white-space: inherit;
+  overflow-wrap: inherit;
+  word-break: inherit;
 }
 
 .post-body code {
